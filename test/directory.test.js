@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {access} from 'node:fs/promises'
+import {axes,coverage,quadrantData} from '../scripts/quadrant.js'
 import {countries, providers, byId, categories, options, findSystems, parseSelection} from '../public/directory.js'
 
 test('Every system has a unique slug, local icon, sources and consistent filter metadata', async () => {
@@ -11,6 +12,8 @@ test('Every system has a unique slug, local icon, sources and consistent filter 
     await access(`public/brands/${p.id}.webp`)
     assert.ok(p.sectors.length && p.sectors.every(s => categories[s]))
     assert.ok(p.features.every(f => options[f]))
+    assert.equal(new Set(p.features).size, p.features.length)
+    assert.ok(p.tags.length && p.tags.every(tag => p.features.includes(tag)),p.id)
     assert.equal(p.features.includes('offline'), Boolean(p.offline))
     assert.equal(p.features.includes('publicPrice'), p.price.includes('£'))
     assert.ok(Object.keys(p.sources).length >= 2)
@@ -18,12 +21,32 @@ test('Every system has a unique slug, local icon, sources and consistent filter 
   }
 })
 
+test('Quadrant covers every system and counts each documented feature group once', () => {
+  const data = quadrantData('https://epos.reviews')
+  assert.equal(data.axes.x.label,'Innovation')
+  assert.deepEqual(data.systems.map(s=>s.id).sort(),[...byId.keys()].sort())
+  for (const axis of ['x','y']) {
+    const groups = axes[axis].groups
+    assert.equal(groups.length,5)
+    assert.ok(groups.every(([, ...ids])=>ids.length && ids.every(id=>options[id])))
+    for (const row of data.systems) {
+      const p = byId.get(row.id)
+      assert.equal(row[axis],coverage({...p,promoted:!p.promoted},axis).length)
+      assert.ok(row[axis] >= 0 && row[axis] <= 5)
+    }
+  }
+  assert.deepEqual(coverage({features:['ordering','ecommerce','payments']},'x'),['Online orders'])
+  assert.equal(coverage({features:[],promoted:true},'y').length,0)
+})
+
 test('Promotion is disclosed and does not bypass filters or explicit sorting', () => {
   const [first] = findSystems()
   assert.equal(first.id, 'yessensei')
   assert.equal(first.promoted, true)
   assert.equal(Object.values(first.sources)[0], 'https://yessensei.io/')
-  assert.ok(!findSystems({filters:['publicPrice']}).includes(first))
+  assert.ok(findSystems({filters:['publicPrice']}).includes(first))
+  assert.match(first.terms,/£5,000.*0\.2%/)
+  assert.ok(!findSystems({filters:['offline']}).includes(first))
   assert.notEqual(findSystems({sort:'name'})[0].id,first.id)
   assert.equal(findSystems()[0],first)
 })
@@ -44,8 +67,21 @@ test('Country means home market, independent of UK availability', () => {
 })
 
 test('Demo questions do not turn unverified capabilities into search results', () => {
-  assert.deepEqual(findSystems({query:'offline'}),findSystems({filters:['offline']}))
+  for (const key of ['offline','ai','qr']) assert.deepEqual(findSystems({query:key}),findSystems({filters:[key]}))
   assert.deepEqual(findSystems({query:'US'}),findSystems({country:'US'}))
+})
+
+test('Quick filters use the same feature IDs as cards and search', () => {
+  const restaurants = findSystems({category:'restaurant', country:'UK', filters:['qr','tables','kitchen']})
+  assert.ok(restaurants.includes(byId.get('blinq')))
+  assert.ok(!findSystems({filters:['offline']}).includes(byId.get('blinq')))
+  assert.ok(findSystems({query:'staff rotas',filters:['loyalty','shifts']}).includes(byId.get('yessensei')))
+  for (const [id,label] of Object.entries(options)) {
+    const results = findSystems({filters:[id]})
+    assert.ok(results.length,label)
+    const matches = findSystems({query:label})
+    assert.ok(results.every(p => p.features.includes(id) && matches.includes(p)),label)
+  }
 })
 
 test('Shared URLs accept no more than three distinct, known identifiers', () => {

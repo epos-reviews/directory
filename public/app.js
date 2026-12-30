@@ -1,4 +1,4 @@
-import { providers, byId, categories, countries, options, findSystems, limit, parseSelection } from './directory.js'
+import { providers, byId, categories, countries, options, quickFeatures, findSystems, limit, parseSelection } from './directory.js'
 import { icon, logo, locationLabel, systemPath, visit, offlineInfo } from './ui.js'
 
 import { feedback } from './feedback.js'
@@ -48,6 +48,18 @@ function setupDirectory() {
   country.value = Object.hasOwn(countries, params.get('country')) ? params.get('country') : ''
   const systems = $('#systems')
   const cards = new Map(all('[data-system]').map(el => [el.dataset.system,el]))
+  const strip = $('.feature-strip')
+  const clearFeatures = $('#clear-features')
+  const shortcuts = new Map(all('.quick [data-feature]').map(el => [el.dataset.feature, el]))
+  for (const tag of all('[data-tag]')) {
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.dataset.feature = tag.dataset.tag
+    button.textContent = tag.textContent
+    button.title = 'Filter by ' + options[tag.dataset.tag]
+    tag.replaceChildren(button)
+  }
+  const tagButtons = all('[data-feature]')
   const choice = (name, values) => values.includes(params.get(name)) ? params.get(name) : values[0]
   let category = choice('type', Object.keys(categories))
   let view = choice('view', ['grid','list'])
@@ -73,8 +85,13 @@ function setupDirectory() {
     $('kbd').hidden = !!search.value
     $('#filter-count').hidden = !filters.length
     $('#filter-count').textContent = filters.length
-    $('#applied').hidden = !filters.length
-    $('#applied').innerHTML = filters.map(f => `<button data-remove="${f}" aria-label="Remove ${options[f]}">${options[f]} ${icon('close',15)}</button>`).join('')
+    clearFeatures.hidden = !filters.length
+    for (const el of tagButtons) {
+      const key = el.dataset.feature
+      const selected = filters.includes(key)
+      el.setAttribute('aria-pressed', selected)
+      if (el.parentElement === strip) el.hidden = !selected && !quickFeatures.includes(key)
+    }
     params.delete('feature')
     for (const key of filters) params.append('feature', key)
     for (const [key, val] of Object.entries({
@@ -117,12 +134,23 @@ function setupDirectory() {
     $('#filters').close()
     render()
   }
-  $('#applied').onclick = event => {
-    const el = event.target.closest('[data-remove]')
+  $('#results').addEventListener('click', event => {
+    const el = event.target.closest('[data-feature]')
     if (!el) return
-    filters = filters.filter(f => f !== el.dataset.remove)
+    const key = el.dataset.feature
+    filters = filters.includes(key) ? filters.filter(f => f !== key) : [...filters, key]
     render()
-    $('#filter').focus()
+    const shortcut = shortcuts.get(key)
+    const target = shortcut.hidden ? shortcuts.get(quickFeatures[0]) : shortcut
+    target.focus({preventScroll:true})
+    target.scrollIntoView({block:'nearest', inline:'nearest'})
+    if (el !== shortcut) $('#results').scrollIntoView({block:'start'})
+  })
+  clearFeatures.onclick = () => {
+    filters = []
+    render()
+    strip.scrollLeft = 0
+    shortcuts.get(quickFeatures[0]).focus()
   }
   $('[data-reset]').onclick = () => {search.value = ''; country.value = ''; filters = []; category = 'all'; render(); search.focus()}
   render()
@@ -167,7 +195,7 @@ function renderComparison() {
     ['Customer feedback', p => `${feedback[p.id].supplier ? '<b>Supplier-published</b><br>' : ''}${feedback[p.id].report} <a href="${systemPath(p)}#feedback">Read sources</a>`],
     ['Hardware', p => p.hardware],
     ['Offline trading', offlineInfo],
-    ...Object.entries(options).filter(([k]) => !['publicPrice','offline'].includes(k)).map(([k,label]) =>
+    ...Object.entries(options).filter(([k]) => !['publicPrice','offline'].includes(k) && items.some(p=>p.features.includes(k))).map(([k,label]) =>
       [label, p => p.features.includes(k) ? `<span class="yes">${icon('tick',16)}Listed</span>` : 'Check with provider']),
     ['Demo question', p => p.check],
     ['Provider', visit]

@@ -11,13 +11,16 @@ const providerSource = (id, name) => {
 
 export const references = {
   sensei: providerSource('yessensei','YesSensei'),
-  restaurant: providerSource('yessensei','Restaurant features and pricing'),
+  restaurant: providerSource('yessensei','Restaurant features and handheld ordering'),
+  senseiPrice: providerSource('yessensei','UK software pricing'),
   senseiPay: providerSource('yessensei','Payments'),
   senseiCompany: providerSource('yessensei','Companies House'),
   eposCompany: providerSource('eposnow','About Epos Now'),
   eposnow: providerSource('eposnow','Systems and pricing'),
   square: providerSource('square','Square UK pricing'),
   squareOffline: providerSource('square','Offline payments'),
+  blinq: providerSource('blinq','UK pricing'),
+  blinqApp: providerSource('blinq','UK App Store'),
   toast: providerSource('toast','UK plans'),
   toastOffline: providerSource('toast','Offline card payments'),
   shoptill: providerSource('shoptill','Plans and pricing'),

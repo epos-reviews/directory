@@ -8,7 +8,7 @@ const trustpilotProfiles = {
   yessensei: 'yessensei.io', eposnow: 'eposnow.com', toast: 'toasttab.com',
   icrtouch: 'www.icrtouch.com', kobas: 'www.kobas.co.uk', square: 'squareup.com/gb',
   lightspeed: 'lightspeedhq.co.uk', tevalis: 'www.tevalis.com',
-  zonal: 'www.zonal.co.uk', shopmate: 'shopmate.co.uk'
+  zonal: 'www.zonal.co.uk', shopmate: 'shopmate.co.uk', blinq: 'blinqme.com'
 }
 
 export function feedbackBody(p) {

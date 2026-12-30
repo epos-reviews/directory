@@ -1,6 +1,7 @@
 import { cp, mkdir, writeFile } from 'node:fs/promises'
-import { categories, countries, options, providers, checked } from '../public/directory.js'
+import { categories, countries, options, providers, checked, quickFeatures, tagLabel } from '../public/directory.js'
 import { icon, logo, locationLabel, systemPath, visit, offlineInfo } from '../public/ui.js'
+import { quadrantPage } from './quadrant.js'
 import { guide, methodology } from './editorial.js'
 import { buildDiscovery, discoveryHead } from './discovery.js'
 import { faqPage, homeFAQ } from './faq.js'
@@ -9,7 +10,7 @@ import { feedbackBody, contributeBand, contributePage, repo } from './community.
 const origin = new URL(process.env.SITE_URL || 'https://epos.reviews').origin
 const date = new Date(checked).toLocaleDateString('en-GB', {dateStyle: 'long', timeZone: 'UTC'})
 const paths = []
-const nav = {'/':'Directory','/buying-guide/':'Buying guide','/faq/':'FAQs','/methodology/':'How we compare'}
+const nav = {'/':'Directory','/quadrant/':'Quadrant','/buying-guide/':'Buying guide','/faq/':'FAQs','/methodology/':'How we compare'}
 const wordmark = `<a href="/" class="wordmark" aria-label="epos.reviews home"><img src="/receipt.svg" width="34" height="36" alt=""><span>epos<span>.reviews</span></span></a>`
 const github = `<a href="${repo}" class="github" target="_blank" rel="noopener">${icon('github',20)} GitHub ${icon('external',15)}</a>`
 const promoted = p => p.promoted ? `<a href="/methodology/#promotion" class="promoted">${icon('star',13)}Promoted</a>` : ''
@@ -37,6 +38,7 @@ function shell(path, title, description, main) {
   <link rel="preload" as="font" href="/fonts/dm-sans.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/community.css">
+  ${path === '/quadrant/' ? '<link rel="stylesheet" href="/quadrant.css"><script type="module" src="/quadrant.js"></script>' : ''}
   <script type="module" src="/app.js"></script>
   ${path === '/faq/' ? '<script type="module" src="/faq.js"></script>' : ''}
 </head>
@@ -76,7 +78,7 @@ function card(p) {
     ${promoted(p)}
    </div>
    <p>${p.summary}</p>
-   <ul class="tags">${p.tags.map(t => `<li>${t}</li>`).join('')}</ul>
+   <ul class="tags">${p.tags.map(key => `<li data-tag="${key}">${tagLabel(key)}</li>`).join('')}</ul>
    <div class="cost"><strong>${p.price}</strong>${p.promoted ? visit(p) : ''}</div>
    <details class="quick-feedback">
      <summary>Pros, cons and feedback ${icon('down',16)}</summary>
@@ -117,8 +119,8 @@ function directory() {
     <dialog id="filters" aria-labelledby="filter-title">
       <form method="dialog">
         <div class="dialog-head"><h2 id="filter-title">Filter systems</h2><button type="button" class="x" aria-label="Close filters" data-close>${icon('close',24)}</button></div>
-        <p>Show providers that list every selected feature. Some features cost extra.</p>
-        ${Object.entries(options).map(([key,name]) => `<label><input type="checkbox" name="feature" value="${key}">${name}</label>`).join('')}
+        <p>Show systems with every selected feature. Some need a separate plan, integration or compatible hardware.</p>
+        <div class="filter-options">${Object.entries(options).map(([key,name]) => `<label><input type="checkbox" name="feature" value="${key}">${name}</label>`).join('')}</div>
         <div class="filter-actions"><button type="reset">Clear filters</button><button class="primary" type="submit">Show results</button></div>
       </form>
     </dialog>
@@ -126,6 +128,7 @@ function directory() {
       <div class="result-head">
         <h2 id="result-count" aria-live="polite">${providers.length} systems</h2>
         <div class="display js">
+          <a class="quadrant-link" href="/quadrant/" aria-label="View EPOS quadrant">${icon('quadrant',18)} <span>Quadrant</span></a>
           <label class="sort"><span>Sort by</span>
             <select aria-label="Sort systems" id="sort"><option value="featured">Featured</option><option value="name">Name (A–Z)</option><option value="priced">Prices first</option></select>${icon('down',16)}
           </label>
@@ -135,7 +138,14 @@ function directory() {
           </div>
         </div>
       </div>
-      <div id="applied" hidden></div>
+      <div class="quick js" role="group" aria-label="Quick feature filters">
+        <span>Features</span>
+        <div class="feature-strip">
+          ${[...quickFeatures, ...Object.keys(options).filter(key=>!quickFeatures.includes(key))].map(key =>
+            `<button type="button" data-feature="${key}" aria-pressed="false"${quickFeatures.includes(key) ? '' : ' hidden'}>${icon('tick',14)}${tagLabel(key)}</button>`).join('')}
+        </div>
+        <button type="button" id="clear-features" hidden>Clear features</button>
+      </div>
       <div id="systems">${providers.map(card).join('')}</div>
       <div id="empty" hidden><h3>No matching systems</h3><p>Try a shorter search or remove a filter.</p><button data-reset class="primary">Reset search and filters</button></div>
     </section>
@@ -160,7 +170,7 @@ function profile(p) {
     <p>${p.terms}</p>
     <h2>Hardware</h2><p>${p.hardware}</p>
     <h2>Offline trading</h2><p>${p.offline ? offlineInfo(p) + ' Confirm card acceptance with your payment provider.' : 'Ask which till functions work without internet and whether you can still accept card payments.'}</p>
-    <h2>Features</h2><ul>${[...new Set([...p.tags, ...p.features.filter(key => !['publicPrice','offline'].includes(key)).map(key => options[key])])].map(item=>`<li>${item}</li>`).join('')}</ul>
+    <h2>Features</h2><ul class="profile-features">${p.features.filter(key => !['publicPrice','offline'].includes(key)).map(key=>`<li><a href="/?feature=${key}#results">${options[key]}</a></li>`).join('')}</ul>
     <p class="small">Availability varies by plan. Some features need extra equipment or integrations.</p>
     <h2>What to ask in a demo</h2><p>${p.check}</p>
     <h2>Sources</h2><p class="small">Checked ${date}. ${p.promoted ? 'YesSensei has a promoted listing. ' : ''}<a href="/methodology/">How we compare</a></p>
@@ -178,6 +188,7 @@ async function page(path, title, description, content) {
 await cp('public', 'dist', {recursive:true})
 await page('/', 'Compare UK EPOS systems for retail and hospitality', 'Find an EPOS system in the UK for your shop, café, pub or restaurant. Compare pricing, hardware, offline support and features side by side.', directory())
 for (const p of providers) await page(systemPath(p), p.name + ' EPOS features and pricing', p.summary, profile(p))
+await page('/quadrant/', 'UK EPOS quadrant by innovation and operating tools', 'Explore UK EPOS systems on an interactive quadrant. See the documented technology and operating features behind each position.', quadrantPage(compare, promoted))
 await page('/buying-guide/', 'EPOS buying guide', 'How to cost an EPOS system and test it in a shop, café or restaurant.', `<article class="reading">${back}<h1>EPOS buying guide</h1>${guide}<p><a href="/faq/">Read the 50 EPOS questions and recommendations</a></p>${back}</article>`)
 await page('/faq/', '50 EPOS questions and recommendations', 'Practical UK EPOS guides for shops, restaurants, cafés and pubs. Compare costs, payment fees, hardware, offline trading and switching.', faqPage())
 await page('/contribute/', 'How to contribute', 'Suggest an EPOS provider, correct a price or help improve the directory on GitHub.', contributePage)

@@ -3,8 +3,8 @@
 const trustpilot = (label, review) => [label, 'https://uk.trustpilot.com/reviews/' + review]
 export const feedback = {
   yessensei: {
-    pro: 'Import a menu and floor plan before switching, then route counter and delivery orders to one kitchen screen.',
-    con: 'There is no single UK list price to budget from. Get the software quote and card rates separately.',
+    pro: 'Table, counter, Deliveroo and Uber Eats orders can go to the same kitchen screen without staff retyping them.',
+    con: 'The calculator rounds up to the next £10,000 of card sales. At £12,000 a month, software costs £40 plus VAT.',
     report: 'A café owner valued the help setting up the till and printers. A retailer liked the automation for a catalogue of over 2,000 items. Both reports were positive, but two reviews are too few to establish a pattern.',
     sources: [trustpilot('Café owner · Oct 2026','6ac98307b0feec50b0e83a3b'), trustpilot('Retailer · Oct 2026','6adcd0010e9ce708bc526000')]
   },
@@ -86,6 +86,12 @@ export const feedback = {
     report: 'A Milksha franchisee reported shorter queues and fewer order errors after introducing kiosks alongside the till. Posso selected this testimonial. We found too little independent feedback to judge how typical that result is.',
     supplier: true,
     sources: [['Posso · Milksha testimonial · undated','https://www.posso.co.uk/']]
+  },
+  blinq: {
+    pro: 'A café can charge different prices for the same dish at a table, at the counter and for delivery.',
+    con: 'A second order-taking device moves the monthly plan from £39 to £69, even if you only need it at weekends.',
+    report: 'Café Gandolfi praised the sales reports and help with installation. Another restaurant reported minor problems on its first day using Blinq and said the support team resolved them that evening.',
+    sources: [trustpilot('Café Gandolfi · Oct 2025','6900d545086061366086745f'), trustpilot('Restaurant setup · Oct 2025','68dd82891b05bd05a4d57d3f')]
   },
   eurostop: {
     pro: 'Staff can locate a size in another branch and arrange fulfilment from a store with stock.',

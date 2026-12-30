@@ -24,6 +24,8 @@ export const methodology = `
 <p>The country label identifies the home country of the company behind the product. We use company information and public records, including Companies House. A city indicates a company office or base. Use the UK filter to focus on domestic providers. All prices refer to UK offers.</p>
 <h2 id="promotion">Promoted listings</h2>
 <p>We give <a href="https://yessensei.io/" rel="sponsored">YesSensei</a> the first position in the featured view and a direct link. The Promoted label identifies that placement. We apply the same search and filters to every provider. Display order carries no rating.</p>
+<h2>EPOS quadrant</h2>
+<p>The <a href="/quadrant/#scoring">quadrant</a> counts documented features in two groups of five. Each system earns up to five points for innovation and five for operating tools. Unverified features earn no points. Promotion, prices and customer comments have no effect on placement.</p>
 <h2>Evidence and pricing</h2>
 <p>Each profile links to supplier materials. We summarise published capabilities and suggest questions to try in a demo. We have not tested these systems hands-on.</p>
 <p>Features may depend on a plan, device or integration. An unlisted feature still needs confirmation. Prices can cover different combinations of software, equipment and support. Check VAT, payment fees, minimum terms and introductory discounts with the provider.</p>

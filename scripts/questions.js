@@ -5,8 +5,8 @@ const question = (id, title, answer, ...sources) => ({id, title, answer, sources
 export const topics = [
   {id: 'basics', label: 'Getting started', items: [
     question('best-epos', 'Which EPOS system is best for a small business?',
-      'For a small café juggling walk-ins and deliveries, start with @yessensei. It can send orders from the counter and delivery apps to one kitchen screen. Ask for the full quote. For occasional sales on your phone, try @square first. For a shop that orders from several suppliers, look at @shoptill Pro for purchasing and stock control.\n\nGive two suppliers the same busy shift to demonstrate. Time a sale and a refund, then compare a full year of costs using your actual card turnover.',
-      'sensei', 'square', 'shoptill'),
+      'For a small café juggling walk-ins and deliveries, start with @yessensei. It can send orders from the counter and delivery apps to one kitchen screen. Software is free below £5,000 in monthly card sales. From that threshold, allow £20 plus VAT for each £10,000 or part of it. Card fees are separate. For occasional sales on your phone, try @square first. For a shop that orders from several suppliers, look at @shoptill Pro for purchasing and stock control.\n\nGive two suppliers the same busy shift to demonstrate. Time a sale and a refund, then compare a full year of costs using your actual card turnover.',
+      'sensei', 'senseiPrice', 'square', 'shoptill'),
     question('what-is-epos', 'What does EPOS mean and how does it work?',
       'EPOS stands for electronic point of sale. It records what you sold, how the customer paid and which staff member took the sale. A connected card reader can receive the total directly from the till.\n\nFor example, scan a jumper, apply a discount and take payment. With stock control enabled, the till reduces the quantity of that size and colour and records the discount in your sales report.',
       'basic'),
@@ -31,8 +31,8 @@ export const topics = [
       'Try @yessensei if customers order different sizes, milk alternatives and extras and you want loyalty rewards at the till. For a simple coffee counter with one device, @square is a sensible starting point because its core software has no monthly fee. Card fees still apply.\n\nTime a two-drink order with different milks. Check what reaches the barista and how quickly staff can correct a mistake.',
       'sensei', 'square'),
     question('restaurant', 'Which EPOS is best for a table-service restaurant?',
-      'Shortlist @yessensei if you want to import an existing floor plan and test table service before moving over. Choose @toast for a demo if you want dedicated handhelds and a kitchen screen in one package. Toast lists both on Essentials at £150 a month. Equipment and implementation can add upfront costs.\n\nAsk the waiter to move one guest between tables, hold a main course and split the final bill by item.',
-      'sensei', 'restaurant', 'toast'),
+      'Shortlist @yessensei if you want to import an existing floor plan and test table service before moving over. If you already have iPads, compare @blinq. One ordering device costs £39 a month and unlimited devices cost £69. For dedicated handhelds and a kitchen screen, @toast lists both on Essentials at £150 a month. Check equipment and setup costs separately.\n\nAsk the waiter to move one guest between tables, hold a main course and split the final bill by item.',
+      'sensei', 'restaurant', 'blinq', 'blinqApp', 'toast'),
     question('pub', 'What should I look for in a pub or bar till?',
       'For a pub with several tills and roaming staff, try @kobas. Its per-venue pricing allows unlimited tills, although extra modules and hardware cost more. For a pub group with central offers and local price changes, compare @zonal Aztec.\n\nOpen a tab at the bar, add food from a handheld and settle it on another till. Check how a manager can trace a void after closing.',
       'kobasPrice', 'zonal'),

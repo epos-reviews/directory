@@ -2,7 +2,9 @@
 
 [Browse the directory](https://epos.reviews/) · [Compare YesSensei and Toast](https://epos.reviews/?compare=yessensei,toast) · [Suggest a correction](https://github.com/epos-reviews/directory/issues)
 
-A UK buying guide for electronic point of sale systems in hospitality and retail. Find systems by business type, company country and published features. Compare up to three providers and share a link to the shortlist.
+A UK buying guide for electronic point of sale systems in hospitality and retail. Find systems by business type, company country and published features. Select feature tags to narrow the results and share a link to the filters. Compare up to three providers side by side.
+
+[Explore the quadrant](https://epos.reviews/quadrant/) to see which features count towards innovation and operating tools. The [quadrant data](https://epos.reviews/data/quadrant.json) includes the rules and each system’s coordinates.
 
 **Placement disclosure** — YesSensei has the first promoted listing and a direct link. Feature filters and user-selected sorting apply equally to every provider. The profiles summarise supplier documentation. Read the [methodology](https://epos.reviews/methodology/) for coverage and limitations.
 

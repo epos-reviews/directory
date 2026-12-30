@@ -22,4 +22,5 @@ These images identify the listed products. The respective owners retain their ri
 | ShopMate | [Site icon](https://shopmate.co.uk/wp-content/uploads/2024/01/cropped-favicon-192x192.jpg) |
 | POSable | [Site icon](https://posable.co.uk/wp-content/uploads/fbrfg/favicon-96x96.png) |
 | Posso | [Site icon](https://www.posso.co.uk/icon-192x192.png) |
+| Blinq POS | [Site icon](https://blinqme.com/wp-content/themes/blinqweb/assets/imgs/icons/icon_FA.svg) |
 | Eurostop | [Site icon](https://www.eurostop.com/apple-touch-icon.png) |

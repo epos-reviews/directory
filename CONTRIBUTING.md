@@ -14,6 +14,7 @@ Search [open issues](https://github.com/epos-reviews/directory/issues) first. [O
 | Change | Source file and evidence |
 | --- | --- |
 | Provider or price | `public/directory.js` contains the home country, UK offer, plan, VAT, term, equipment, fees, supported features and source URLs. Keep IDs stable. Include evidence of UK availability. |
+| Features | Use IDs from `options` in `public/directory.js` for `features`. Pick card `tags` from those same verified features. Link to the UK evidence. `scripts/quadrant.js` calculates positions automatically from the feature groups. |
 | New provider | Add the corresponding `public/brands/<id>.webp`, record its origin in `ASSETS.md` and add a feedback record. Document any evidence gaps. |
 | Feedback | `public/feedback.js` separates editorial pros and cons from attributed accounts. Paraphrase, link to the public review and date it. Set `supplier: true` for supplier-published accounts. Avoid names of private individuals and do not infer a consensus or invent criticism. |
 | FAQ | `scripts/questions.js` holds topic groups and stable question IDs. Use `@provider-id` to link a profile and up to three relevant providers for comparison. Register any new citations in `scripts/faq.js`. When deliberately changing the question count, update the tests and public wording together. |

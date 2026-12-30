@@ -1,9 +1,11 @@
 import { mkdir, writeFile } from 'node:fs/promises'
-import { byId, categories, checked, countries, options, providers } from '../public/directory.js'
+import { byId, categories, checked, countries, options, providers, tagLabel } from '../public/directory.js'
 import { feedback } from '../public/feedback.js'
 import { systemPath } from '../public/ui.js'
 import { topics } from './questions.js'
 import { references } from './faq.js'
+
+import { quadrantData } from './quadrant.js'
 
 const name = 'epos.reviews'
 const disclosure = 'YesSensei is promoted. Directory order is not a rating. Features and prices come from published UK offers. Confirm current terms with suppliers. An unlisted feature is unverified. Feedback reflects individual accounts.'
@@ -12,7 +14,7 @@ const providerFor = path => byId.get(path.match(/^\/systems\/([a-z0-9-]+)\/$/)?.
 export function discoveryHead(origin, path, title, description) {
   if (path === '/404.html') return ''
   const p = providerFor(path)
-  const dataset = p ? `systems/${p.id}` : path === '/' ? 'systems' : path === '/faq/' ? 'faq' : null
+  const dataset = p ? `systems/${p.id}` : path === '/' ? 'systems' : path === '/faq/' ? 'faq' : path === '/quadrant/' ? 'quadrant' : null
   const site = {'@type':'WebSite', '@id':origin+'/#website', name, url:origin+'/', inLanguage:'en-GB'}
   const page = {
     '@type': path === '/' ? 'CollectionPage' : 'WebPage',
@@ -48,7 +50,7 @@ export async function buildDiscovery(origin) {
       id:p.id, name:p.name, url:origin+systemPath(p), promoted:!!p.promoted,
       country:countries[p.country], cityOrArea:p.base || null,
       businessTypes:p.sectors.map(id => categories[id]), summary:p.summary, suitedTo:p.fit,
-      listedFeatures:p.features.map(id=>options[id]), highlights:p.tags,
+      listedFeatures:p.features.map(id=>options[id]), highlights:p.tags.map(tagLabel),
       priceLabel:p.price, pricingTerms:p.terms, hardware:p.hardware,
       offline:p.offline ?? null, demo:p.check, editorial:{pro:review.pro, con:review.con},
       feedback:{supplierPublished:!!review.supplier, summary:review.report, sources:sourceLinks(review.sources)},
@@ -63,6 +65,7 @@ export async function buildDiscovery(origin) {
   })))
   await mkdir('dist/data/systems',{recursive:true})
   await jsonFile('data/systems.json',{...info, systems})
+  await jsonFile('data/quadrant.json',quadrantData(origin))
   await jsonFile('data/faq.json',{...info, questions})
   for (const system of systems) await jsonFile('data/systems/'+system.id+'.json',{...info,system})
   const index = `# epos.reviews
@@ -74,6 +77,7 @@ ${disclosure}
 ## Guides
 
 - [Directory](${origin}/): All UK offers with company country, pricing, terms and feedback.
+- [Innovation and operating tools](${origin}/quadrant/): Feature counts for every system, with [axis definitions and data](${origin}/data/quadrant.json).
 - [Buying guide](${origin}/buying-guide/): Cost examples and practical trials.
 - [Questions and recommendations](${origin}/faq/): Searchable answers with sources.
 - [Methodology](${origin}/methodology/): Promotion, evidence and limitations.

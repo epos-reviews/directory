@@ -22,7 +22,7 @@ test('The FAQ has 50 unique, linkable answers and working provider references', 
     for (const slug of systems) assert.ok(byId.has(slug))
   }
   assert.doesNotMatch(html, /undefined|@[a-z]|\[object Object\]/)
-  assert.match(html,/yessensei,toast/)
+  assert.match(html,/yessensei,blinq,toast/)
 })
 
 test('Every provider has separate editorial pros, cons and attributed feedback', () => {
