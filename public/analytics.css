@@ -1,0 +1,27 @@
+#analytics-settings{color:var(--deep);font-weight:inherit;white-space:nowrap}
+#analytics-settings:hover{text-decoration:underline;text-underline-offset:4px}
+.fine{flex-wrap:wrap;gap:10px 24px}
+#analytics-banner{
+  position:sticky;bottom:16px;z-index:4;
+  display:flex;align-items:center;gap:20px;
+  width:min(768px,calc(100% - 28px));margin:16px auto;
+  padding:16px 20px;border:1px solid #c8d5ed;border-radius:var(--radius);
+  background:var(--paper);box-shadow:0 6px 28px #10285d24;
+  font-size:14px;color:#34445f
+}
+#analytics-banner a{text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+#analytics-banner div{display:flex;gap:10px}
+#analytics-banner button{
+  flex:1;min-width:92px;min-height:42px;border-radius:var(--control);
+  border:1px solid #b0c4fa;background:var(--light);color:var(--deep)
+}
+#analytics-banner button:hover{background:#e1eaff;border-color:var(--blue)}
+.has-selection #analytics-banner{bottom:102px}
+body:has(dialog[open]) #analytics-banner{display:none}
+@media(max-width:700px){
+  #analytics-banner{flex-direction:column;align-items:stretch;gap:12px;padding:14px 16px;bottom:10px}
+  .has-selection #analytics-banner{bottom:82px}
+}
+@media(max-height:470px){
+  #analytics-banner{position:static}
+}

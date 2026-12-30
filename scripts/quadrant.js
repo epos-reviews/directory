@@ -6,11 +6,12 @@ export const axes = {
   x: {label:'Innovation', groups:[
     ['Supplier AI tools', 'ai'], ['Online orders', 'ordering', 'ecommerce'],
     ['Self-service kiosks', 'kiosks'], ['Mobile or handheld POS', 'mobile', 'handheld'],
-    ['QR menus', 'qr']
+    ['QR menus', 'qr'], ['Voice AI', 'voice'], ['MCP support', 'mcp'], ['Cross-platform POS', 'devices']
   ]},
   y: {label:'Operating tools', groups:[
-    ['Stock control', 'stock'], ['Multi-site', 'multi'], ['Staff shifts', 'shifts'],
-    ['Customer loyalty', 'loyalty'], ['Offline trading', 'offline']
+    ['Inventory management', 'stock'], ['Multi-site', 'multi'], ['Staff and rota management', 'shifts'],
+    ['Customer loyalty', 'loyalty'], ['Offline trading', 'offline'], ['Reservations', 'reservations'],
+    ['Recipe management', 'recipes']
   ]}
 }
 
@@ -28,31 +29,32 @@ export function quadrantData(origin) {
     checked, url:origin+'/quadrant/',
     method:'Each group counts once if at least one of its features is documented. Unverified features score zero. This measures coverage only. Promotion has no effect.',
     axes:Object.fromEntries(Object.entries(axes).map(([axis,{label,groups}])=>[axis,{
-      label, groups:groups.map(([name,...keys])=>({name,anyOf:keys.map(k=>options[k])}))
+      label, maximum:groups.length, groups:groups.map(([name,...keys])=>({name,anyOf:keys.map(k=>options[k])}))
     }])),
     systems:positions.map(row=>({...row, url:origin+systemPath(byId.get(row.id))}))
   }
 }
 
+// Keep the scale linear, including empty cells between observed scores.
+function ticks(axis, start) {
+  const first = Math.min(start, ...positions.map(row=>row[axis]))
+  return Array.from({length:axes[axis].groups.length-first+1}, (_,i)=>first+i)
+}
+const columns = ticks('x',1)
+const levels = ticks('y',2).reverse()
 function chart() {
-  const cells = new Map()
-  for (const row of positions) {
-    const key = [row.x,row.y].join(',')
-    if (!cells.has(key)) cells.set(key,[])
-    cells.get(key).push(row)
-  }
-  return [...cells.values()].map(rows=>{
-    const [{x,y}] = rows
+  return levels.map(y=>`<div class="q-line">${columns.map(x=>{
+    const rows = positions.filter(row=>row.x === x && row.y === y)
     const marks = rows.map(({id,name})=>`<a href="#${id}" class="q-mark" data-point="${id}"
       aria-label="${name}, ${x} innovation features, ${y} operating tools" title="${name} · ${x} innovation features · ${y} operating tools">
       ${logo(byId.get(id))}<span>${name}</span></a>`).join('')
     return `<div class="q-cell${rows.length>2?' crowded':''}" data-x="${x}" data-y="${y}">${marks}</div>`
-  }).join('')
+  }).join('')}</div>`).join('')
 }
 
 function breakdown(row,axis) {
   const matches = coverage(byId.get(row.id),axis)
-  return `<div class="q-score"><h3>${axes[axis].label}<span>${row[axis]} / 5</span></h3>
+  return `<div class="q-score"><h3>${axes[axis].label}<span>${row[axis]} / ${axes[axis].groups.length}</span></h3>
     <ul>${axes[axis].groups.map(([label])=>{
       const included = matches.includes(label)
       return `<li class="${included?'confirmed':'unknown'}">${included?icon('tick',15):'<span aria-hidden="true">–</span>'}<span class="sr-only">${included?'Listed':'Unverified'} </span>${label}</li>`
@@ -60,7 +62,6 @@ function breakdown(row,axis) {
 }
 
 export function quadrantPage(compare,promoted) {
-  const ticks = [0,1,2,3,4,5]
   const systems = positions.map(row=>{
     const p = byId.get(row.id)
     return `<section class="q-detail" data-detail="${row.id}" id="${row.id}">
@@ -79,12 +80,12 @@ export function quadrantPage(compare,promoted) {
     <div class="q-layout">
       <figure class="q-figure" id="chart" aria-label="EPOS feature coverage">
         <div class="q-y">Operating tools ${icon('right',17)}</div>
-        <div class="q-ticks vertical" aria-hidden="true">${ticks.slice().reverse().map(i=>`<span>${i}</span>`).join('')}</div>
+        <div class="q-ticks vertical" aria-hidden="true">${levels.map(i=>`<span>${i}</span>`).join('')}</div>
         <div class="q-plot">
           <div class="q-zones" aria-hidden="true"><span>Operations focus</span><span>Broad coverage</span><span>Core tools</span><span>Innovation focus</span></div>
           ${chart()}
         </div>
-        <div class="q-ticks horizontal" aria-hidden="true">${ticks.map(i=>`<span>${i}</span>`).join('')}</div>
+        <div class="q-ticks horizontal" aria-hidden="true">${columns.map(i=>`<span>${i}</span>`).join('')}</div>
         <div class="q-x">Innovation ${icon('right',17)}</div>
         <figcaption>Select a system to see what counted. Grouped systems share the same totals.</figcaption>
       </figure>
@@ -98,9 +99,10 @@ export function quadrantPage(compare,promoted) {
     </div>
     <section id="scoring">
       <h2>How to read the quadrant</h2>
-      <p>Each axis has five feature groups. A system earns one point per group documented in its <a href="/">directory profile</a>. The dividing lines separate scores of 0–2 from 3–5.</p>
-      <p>The <strong>Innovation</strong> score covers supplier AI tools, online orders, self-service kiosks, mobile or handheld tills, and QR menus. Mobile and handheld devices count once. AI tools can include a supplier’s own add-ons, such as automated stock orders. We exclude AI that only an external partner provides.</p>
-      <p>The <strong>Operating tools</strong> score covers stock control, multi-site management, shift scheduling, customer loyalty and offline trading. Offline trading can mean cash sales only.</p>
+      <p>Each system earns one point for each feature group documented in its <a href="/">directory profile</a>. The axes show the range of scores in the directory. Select a system to see what contributed to its score.</p>
+      <p><strong>Innovation</strong> covers eight groups. We count supplier AI tools, online ordering, kiosks, mobile tills, QR menus, Voice AI, MCP support and cross-platform POS. Mobile and handheld tills count once. Cross-platform means till software is available for iOS, Android and Windows, sometimes in different editions.</p>
+      <p>Supplier AI tools include the provider’s own features such as automated stock orders. Voice AI covers phone calls for orders or reservations, including through partners. MCP stands for Model Context Protocol. An official MCP connection may require developer setup and access permissions.</p>
+      <p><strong>Operating tools</strong> covers seven groups. We count inventory, multi-site management, staff and rotas, loyalty, offline trading, reservations and recipes. Recipe management includes ingredient deductions or portion costing. Offline trading can mean recording a sale and syncing it later. Check card acceptance separately.</p>
       <p>An unverified feature earns no point. Some suppliers sell different editions for retail and hospitality. A feature may require a particular plan, integration or device. Check the edition you need before you buy.</p>
       <p>Price, review sentiment and <a href="/methodology/#promotion">promoted placement</a> do not affect positions. The scores measure feature coverage. A shop may have little use for a QR menu, so choose the features that matter to your business. <a href="/data/quadrant.json">View the data</a></p>
     </section>

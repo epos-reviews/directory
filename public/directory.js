@@ -7,19 +7,23 @@ export const categories = {
   cafe: 'Cafés', pub: 'Pubs & bars', takeaway: 'Takeaways'
 }
 export const options = {
-  publicPrice: 'Published pricing', offline: 'Offline trading', stock: 'Stock control',
+  publicPrice: 'Published pricing', offline: 'Offline trading', stock: 'Inventory management',
   multi: 'Multi-site', loyalty: 'Customer loyalty', kitchen: 'Kitchen display',
-  ordering: 'Online ordering', shifts: 'Staff shifts', payments: 'Card payments',
+  ordering: 'Online ordering', shifts: 'Staff and rota management', payments: 'Card payments',
   tables: 'Table service', qr: 'QR menus', kiosks: 'Kiosks', ecommerce: 'Ecommerce',
   ai: 'AI tools', import: 'AI menu import', mobile: 'Mobile POS', windows: 'Windows',
+  voice: 'Voice AI', mcp: 'MCP support', recipes: 'Recipe management', devices: 'Cross-platform POS',
   reservations: 'Reservations', handheld: 'Handheld orders', wholesale: 'Wholesaler links'
 }
-export const quickFeatures = ['ordering','loyalty','shifts','stock','multi','kitchen','offline','tables']
-export const tagLabel = key => key === 'loyalty' ? 'Loyalty' : options[key]
+export const quickFeatures = ['ordering','loyalty','shifts','stock','recipes','reservations','offline','voice','mcp','devices','multi','kitchen','tables']
+const shortLabels = {loyalty:'Loyalty', shifts:'Staff & rotas', stock:'Inventory', recipes:'Recipes', mcp:'MCP'}
+export const tagLabel = key => shortLabels[key] || options[key]
 
 const aliases = {
-  shifts: 'staff rotas scheduling rota', kitchen: 'KDS kitchen screens',
-  stock: 'inventory', multi: 'multiple locations branches', ordering: 'online orders',
+  shifts: 'staff rotas scheduling shifts team management', reservations: 'bookings table booking',
+  recipes: 'recipes ingredients recipe costing', devices: 'any device bring your own device iOS Android Windows',
+  voice: 'AI phone assistant telephone calls', mcp: 'model context protocol', kitchen: 'KDS kitchen screens',
+  stock: 'stock control', multi: 'multiple locations branches', ordering: 'online orders',
   ecommerce: 'online shop e-commerce', qr: 'QR code', tables: 'tableside ordering',
   payments: 'payment processing', kiosks: 'self service'
 }
@@ -28,32 +32,40 @@ export const providers = [
   {
     id: 'yessensei', name: 'YesSensei', country: 'UK', base: 'London', promoted: true,
     sectors: ['restaurant', 'cafe', 'pub', 'takeaway', 'retail'],
-    features: ['stock', 'loyalty', 'multi', 'kitchen', 'ordering', 'import', 'shifts', 'payments', 'tables', 'windows', 'kiosks', 'publicPrice', 'ai', 'qr', 'handheld'],
-    summary: 'An all-in-one platform for orders, payments, customer loyalty, stock and staff shifts.',
-    tags: ['import', 'shifts', 'loyalty'],
-    fit: 'Restaurants, cafés and shops that want to run the whole business from one platform. Staff can take orders and payments, reward regulars and track stock. Managers can plan shifts and compare labour costs with live sales.',
-    keywords: 'Deliveroo Uber Eats',
+    features: ['stock', 'loyalty', 'multi', 'kitchen', 'ordering', 'import', 'shifts', 'payments', 'tables', 'windows', 'kiosks', 'publicPrice', 'ai', 'qr', 'handheld', 'voice', 'mcp', 'offline', 'reservations', 'recipes', 'devices', 'mobile'],
+    summary: 'An all-in-one platform for orders, payments, loyalty, inventory and staff rotas on your own devices.',
+    tags: ['voice', 'shifts', 'loyalty', 'reservations', 'recipes', 'mcp'],
+    fit: 'An all-in-one platform for restaurants, cafés and shops. Voice AI can answer calls, take orders and book tables. Each dish sold updates ingredient stock, and managers can check recipe costs, plan rotas and review timesheets. With Model Context Protocol (MCP), an authorised assistant such as Claude or Codex can work with menus, stock, sales and staff data.',
+    keywords: 'Deliveroo Uber Eats Dojo kitchen screens Claude Codex',
     price: 'Free under £5k/month',
     terms: 'Software is free below £5,000 in monthly card turnover. From £5,000, the fee is 0.2% of card turnover rounded up to the next £10,000. That’s £20 plus VAT per full or partial £10,000. Card processing is separate.',
-    hardware: 'iOS, Android, Windows and web. Supports Dojo payments and kitchen screens.',
-    check: 'Take an order, redeem a loyalty reward and check the stock count. Then compare the sales for that shift with the hours staff worked.',
+    hardware: 'Run the till on your own iPhone, iPad, Android phone or tablet, Windows PC or web browser. Check printer and card reader compatibility for each device.',
+    offline: 'Retail tills can record sales offline and sync when the connection returns. For restaurants, the supplier’s comparison says a connection is required. Test offline orders and card payments on your own setup.',
+    check: 'Ask Voice AI to book a table. Ring up a dish, redeem a loyalty reward and check the ingredient count. Then test a sale with the internet disconnected.',
     sources: {
       'YesSensei': 'https://yessensei.io/',
       'Restaurant features and handheld ordering': 'https://yessensei.io/restaurants',
       'QR menus and online ordering': 'https://yessensei.io/online-ordering',
       'Payments': 'https://yessensei.io/payments',
       'Staff shifts and scheduling': 'https://yessensei.io/shifts',
-      'Retail stock and loyalty': 'https://yessensei.io/retail',
+      'Retail offline sales': 'https://yessensei.io/retail',
       'Companies House': 'https://find-and-update.company-information.service.gov.uk/company/16422352',
       'Self-service kiosks': 'https://yessensei.io/kiosk',
       'UK software pricing': 'https://yessensei.io/pricing',
-      'AI features': 'https://yessensei.io/ai'
+      'AI features': 'https://yessensei.io/ai',
+      'Voice AI phone assistant': 'https://yessensei.io/voice-ai',
+      'Table reservations': 'https://yessensei.io/reservations',
+      'Customer loyalty': 'https://yessensei.io/loyalty',
+      'Inventory management': 'https://yessensei.io/inventory',
+      'Recipe costing': 'https://yessensei.io/recipes',
+      'Supported devices': 'https://yessensei.io/epos',
+      'Restaurant connectivity guidance': 'https://yessensei.io/compare/yessensei-vs-toast'
     }
   },
   {
     id: 'eposnow', name: 'Epos Now', country: 'UK', base: 'Norwich',
     sectors: ['retail', 'restaurant', 'cafe', 'pub', 'takeaway'],
-    features: ['publicPrice', 'stock', 'multi', 'kitchen', 'ordering', 'offline', 'loyalty', 'payments', 'shifts', 'mobile', 'ai', 'ecommerce', 'kiosks', 'qr'],
+    features: ['publicPrice', 'stock', 'multi', 'kitchen', 'ordering', 'offline', 'loyalty', 'payments', 'shifts', 'mobile', 'ai', 'ecommerce', 'kiosks', 'qr', 'reservations', 'recipes', 'devices', 'windows'],
     summary: 'Track stock, take payments and manage staff across shops and hospitality venues.',
     tags: ['stock', 'multi', 'payments'],
     fit: 'Shops and venues choosing between a fixed counter, a handheld till and an app on their own phone.',
@@ -70,13 +82,16 @@ export const providers = [
       'Rotas via Workforce.com': 'https://www.eposnow.com/uk/resources/workforce-com-epos-now/',
       'Self-service kiosk': 'https://www.eposnow.com/uk/kiosk/',
       'QR orders': 'https://www.eposnow.com/uk/store/software/apps/epos-now-online-ordering/',
-      'Online catalogue AI': 'https://www.eposnow.com/uk/store/software/apps/website-builder/'
+      'Online catalogue AI': 'https://www.eposnow.com/uk/store/software/apps/website-builder/',
+      'Bookings': 'https://www.eposnow.com/uk/booking/',
+      'Recipe costing via Apicbase': 'https://www.eposnow.com/uk/store/software/apps/apicbase/',
+      'Android, iOS and Windows': 'https://www.eposnow.com/uk/resources/epos-now-vs-lightspeed/'
     }
   },
   {
     id: 'toast', name: 'Toast', country: 'US', base: 'Boston',
     sectors: ['restaurant', 'cafe', 'pub', 'takeaway'],
-    features: ['publicPrice', 'offline', 'kitchen', 'multi', 'tables', 'handheld', 'payments', 'shifts', 'ordering', 'loyalty', 'stock', 'kiosks', 'qr', 'ai'],
+    features: ['publicPrice', 'offline', 'kitchen', 'multi', 'tables', 'handheld', 'payments', 'shifts', 'ordering', 'loyalty', 'stock', 'kiosks', 'qr', 'ai', 'reservations', 'recipes'],
     summary: 'Take orders at the table, send tickets to the kitchen and split bills during service.',
     tags: ['tables', 'kitchen', 'handheld'],
     fit: 'Restaurants, pubs and cafés that want dedicated ordering devices with payments, menus and reporting in the same system.',
@@ -94,15 +109,16 @@ export const providers = [
       'Online ordering': 'https://pos.toasttab.com/uk/products/online-ordering',
       'QR ordering': 'https://pos.toasttab.com/uk/products/mobile-order-and-pay',
       'Loyalty': 'https://pos.toasttab.com/uk/products/loyalty',
-      'Stock via MarketMan': 'https://pos.toasttab.com/uk/partners/directory/marketman',
+      'Stock and recipes via MarketMan': 'https://pos.toasttab.com/uk/partners/directory/marketman',
       'Self-service kiosk': 'https://pos.toasttab.com/uk/hardware/restaurant-kiosk',
-      'Toast IQ': 'https://pos.toasttab.com/uk/products/toast-iq'
+      'Toast IQ': 'https://pos.toasttab.com/uk/products/toast-iq',
+      'Toast Tables reservations': 'https://pos.toasttab.com/uk/products/reservations-and-waitlist'
     }
   },
   {
     id: 'icrtouch', name: 'ICRTouch', country: 'UK', base: 'Sandown, Isle of Wight',
     sectors: ['restaurant', 'pub', 'cafe', 'retail', 'takeaway'],
-    features: ['stock', 'multi', 'offline', 'loyalty', 'kitchen', 'ordering', 'tables', 'payments', 'handheld', 'kiosks', 'shifts', 'mobile', 'qr'],
+    features: ['stock', 'multi', 'offline', 'loyalty', 'kitchen', 'ordering', 'tables', 'payments', 'handheld', 'kiosks', 'shifts', 'mobile', 'qr', 'reservations', 'recipes', 'devices', 'windows'],
     summary: 'Run busy tills, split bills and send orders to the kitchen, even without internet.',
     tags: ['offline', 'tables', 'multi'],
     fit: 'Operators who want a local partner to install and support their tills. TouchPoint runs the till and TouchOffice Web handles central reporting.',
@@ -120,13 +136,17 @@ export const providers = [
       'ByTable QR ordering and mobile tills': 'https://icrtouch.com/sectors/hospitality/nightclubs/',
       'PocketTouch': 'https://icrtouch.com/products/pockettouch/',
       'Self-service kiosks': 'https://icrtouch.com/products/selfservice/',
-      'Shift scheduling via Rotaready': 'https://icrtouch.com/integration/staff-management/'
+      'Shift scheduling via Rotaready': 'https://icrtouch.com/integration/staff-management/',
+      'TouchReservation': 'https://icrtouch.com/products/touchreservation/',
+      'Recipes via Apicbase': 'https://get.apicbase.com/integrations/icrtouch/',
+      'TouchPoint lite on iOS and Android': 'https://icrtouch.com/products/touchpoint-lite/',
+      'Windows tablet installation': 'https://icrtouch.com/articles/case-study/moguls-alpine-bar-and-pop-up-ice-skate-decked-with-touchpoint-rentals-by-county-epos/'
     }
   },
   {
     id: 'kobas', name: 'Kobas', country: 'UK', base: 'Salford',
     sectors: ['restaurant', 'pub', 'cafe'],
-    features: ['publicPrice', 'multi', 'offline', 'kitchen', 'stock', 'ordering', 'loyalty', 'reservations', 'shifts', 'payments', 'tables', 'mobile', 'qr', 'ai', 'kiosks'],
+    features: ['publicPrice', 'multi', 'offline', 'kitchen', 'stock', 'ordering', 'loyalty', 'reservations', 'shifts', 'payments', 'tables', 'mobile', 'qr', 'ai', 'kiosks', 'recipes'],
     summary: 'Manage table orders, reservations and team shifts across hospitality venues.',
     tags: ['reservations', 'offline', 'shifts'],
     fit: 'Restaurants and bars with several order points that want to pay by venue. The Starters plan allows unlimited devices.',
@@ -142,13 +162,14 @@ export const providers = [
       'Integrated payments': 'https://help.kobas.co.uk/payments',
       'QR orders': 'https://www.kobas.co.uk/products/order-and-pay/',
       'Self-service kiosks via Deliverect': 'https://www.kobas.co.uk/integrations/deliverect/',
-      'Stock ordering AI': 'https://www.kobas.co.uk/stock-management/'
+      'Stock ordering AI': 'https://www.kobas.co.uk/stock-management/',
+      'Recipe costing': 'https://www.kobas.co.uk/products/recipe-engineering/'
     }
   },
   {
     id: 'square', name: 'Square', country: 'US', base: '',
     sectors: ['retail', 'restaurant', 'cafe', 'pub', 'takeaway'],
-    features: ['publicPrice', 'offline', 'stock', 'multi', 'ordering', 'loyalty', 'kitchen', 'mobile', 'ecommerce', 'payments', 'shifts', 'qr', 'kiosks', 'tables', 'ai'],
+    features: ['publicPrice', 'offline', 'stock', 'multi', 'ordering', 'loyalty', 'kitchen', 'mobile', 'ecommerce', 'payments', 'shifts', 'qr', 'kiosks', 'tables', 'ai', 'reservations', 'mcp', 'recipes'],
     summary: 'Turn a phone or tablet into a till and manage payments, stock and online sales.',
     tags: ['mobile', 'ecommerce', 'stock'],
     fit: 'Smaller shops and cafés starting with a mobile device. Additional plans offer deeper stock control across locations.',
@@ -166,13 +187,16 @@ export const providers = [
       'Table management': 'https://squareup.com/gb/en/point-of-sale/restaurants/features/table-management-system',
       'QR ordering': 'https://squareup.com/help/gb/en/article/7142-set-up-self-serve-ordering-and-qr-codes-with-square-online',
       'Square Kiosk': 'https://squareup.com/gb/en/point-of-sale/restaurants/kiosk-software',
-      'Square AI': 'https://squareup.com/help/gb/en/article/8516-use-ask-ai-to-get-insights-about-your-business'
+      'Square AI': 'https://squareup.com/help/gb/en/article/8516-use-ask-ai-to-get-insights-about-your-business',
+      'Restaurant reservations via OpenTable': 'https://squareup.com/gb/en/point-of-sale/restaurants/features/restaurant-booking-system',
+      'Square MCP for developers': 'https://developer.squareup.com/docs/mcp',
+      'Square Recipes on eligible plans': 'https://squareup.com/help/gb/en/article/8629-beta-track-ingredient-costs-with-square-recipes'
     }
   },
   {
     id: 'lightspeed', name: 'Lightspeed', country: 'CA', base: 'Montréal',
     sectors: ['retail', 'restaurant', 'cafe', 'pub', 'takeaway'],
-    features: ['publicPrice', 'stock', 'multi', 'ordering', 'kitchen', 'offline', 'ecommerce', 'tables', 'payments', 'ai', 'import', 'qr', 'handheld', 'loyalty', 'shifts', 'kiosks'],
+    features: ['publicPrice', 'stock', 'multi', 'ordering', 'kitchen', 'offline', 'ecommerce', 'tables', 'payments', 'ai', 'import', 'qr', 'handheld', 'loyalty', 'shifts', 'kiosks', 'reservations', 'recipes'],
     summary: 'Manage inventory across shops or run table service with a dedicated restaurant till.',
     tags: ['ecommerce', 'multi', 'tables'],
     fit: 'Retailers that need branch-level inventory, or venues that manage menus and tables. Lightspeed sells separate retail and restaurant products.',
@@ -192,13 +216,15 @@ export const providers = [
       'Restaurant loyalty via Como': 'https://www.lightspeedhq.com/uk/integrations/como/',
       'Staff rota integration': 'https://www.lightspeedhq.com/uk/integrations/rotaready/',
       'Self-order kiosks': 'https://www.lightspeedhq.com/uk/pos/restaurant/self-order-menu/',
-      'Restaurant menu AI': 'https://www.lightspeedhq.com/uk/pos/restaurant/ai/'
+      'Restaurant menu AI': 'https://www.lightspeedhq.com/uk/pos/restaurant/ai/',
+      'Restaurant reservations': 'https://www.lightspeedhq.com/uk/pos/restaurant/reservations/',
+      'Recipe costing via Inventory': 'https://www.lightspeedhq.com/uk/pos/restaurant/inventory/'
     }
   },
   {
     id: 'shoptill', name: 'ShopTill-e', country: 'UK', base: 'Bristol',
     sectors: ['retail'],
-    features: ['publicPrice', 'offline', 'stock', 'loyalty', 'multi', 'ordering', 'ecommerce', 'payments', 'ai'],
+    features: ['publicPrice', 'offline', 'stock', 'loyalty', 'multi', 'ordering', 'ecommerce', 'payments', 'ai', 'devices', 'windows'],
     summary: 'Keep shop and web orders in sync with one product catalogue and stock count.',
     tags: ['ecommerce', 'stock', 'loyalty'],
     fit: 'Retailers moving from a basic counter till to purchasing, stock and customer rewards. A separate combined plan connects an online shop.',
@@ -212,13 +238,14 @@ export const providers = [
       'Plans and pricing': 'https://www.shoptill-e.com/plans-pricing?route=epos',
       'Offline till': 'https://www.shoptill-e.com/support/respond-to-offline-till-status',
       'UK office': 'https://www.shoptill-e.com/contact',
-      'Product descriptions for ecommerce': 'https://www.shoptill-e.com/AI-Content-Creator'
+      'Product descriptions for ecommerce': 'https://www.shoptill-e.com/AI-Content-Creator',
+      'Supported devices': 'https://www.shoptill-e.com/epos-hardware-equipment-options'
     }
   },
   {
     id: 'tevalis', name: 'Tevalis', country: 'UK', base: 'Hessle, East Yorkshire',
     sectors: ['restaurant', 'pub', 'cafe'],
-    features: ['multi', 'stock', 'offline', 'kitchen', 'ordering', 'loyalty', 'kiosks', 'payments', 'mobile', 'tables', 'handheld', 'qr', 'shifts'],
+    features: ['multi', 'stock', 'offline', 'kitchen', 'ordering', 'loyalty', 'kiosks', 'payments', 'mobile', 'tables', 'handheld', 'qr', 'shifts', 'reservations', 'recipes', 'devices', 'windows'],
     summary: 'Roll out menu changes across venues and route orders to the right prep station.',
     tags: ['multi', 'kitchen', 'kiosks'],
     fit: 'Restaurant groups, hotels and high-volume venues with several ways to order and central control over menus and prices.',
@@ -229,19 +256,20 @@ export const providers = [
     check: 'Ask to change a central menu while keeping a single venue’s local price. Include rollout and support hours in your quote.',
     sources: {
       'Tevalis EPOS': 'https://website.tevalis.com/products/epos/',
-      'Partner integrations': 'https://website.tevalis.com/integrations/',
+      'Reservations via Collins and other integrations': 'https://website.tevalis.com/integrations/',
       'Product range and company details': 'https://website.tevalis.com/',
       'Request a quote': 'https://website.tevalis.com/about-us/contact/',
       'Table service': 'https://website.tevalis.com/products/mpos/',
       'QR ordering': 'https://website.tevalis.com/sectors/competitive-socialising/',
       'Rotas via Workforce.com': 'https://website.tevalis.com/news/ask-the-expert-tevalis-and-workforce-com/',
-      'Kiosks and handheld ordering': 'https://website.tevalis.com/sectors/quick-service-restaurants/'
+      'Kiosks and handheld ordering': 'https://website.tevalis.com/sectors/quick-service-restaurants/',
+      'Recipe costing': 'https://website.tevalis.com/products/stock-management/'
     }
   },
   {
     id: 'eposdirect', name: 'EPOS Direct', country: 'UK', base: 'Loughton, Essex',
     sectors: ['retail', 'restaurant', 'cafe', 'takeaway', 'pub'],
-    features: ['publicPrice', 'stock', 'kitchen', 'ordering', 'offline', 'loyalty', 'windows', 'qr', 'reservations', 'handheld', 'payments', 'ai'],
+    features: ['publicPrice', 'stock', 'kitchen', 'ordering', 'offline', 'loyalty', 'windows', 'qr', 'reservations', 'handheld', 'payments', 'ai', 'recipes', 'devices'],
     summary: 'Choose a Windows till licence or cloud software for orders and reservations.',
     tags: ['windows', 'qr', 'ordering'],
     fit: 'Retailers looking to reuse Windows equipment or hospitality operators who want to subscribe by the number of devices.',
@@ -254,13 +282,15 @@ export const providers = [
       'Software and prices': 'https://software.eposdirect.co.uk/pricing',
       'Windows offline mode': 'https://software.eposdirect.co.uk/epos-software-with-offline-mode',
       'Integrated payments': 'https://www.eposdirect.co.uk/epos-system-with-integrated-card-payments-uk',
-      'Cloud Pro AI assistant': 'https://www.eposdirect.co.uk/ipad-android-cloud-pos'
+      'Cloud Pro AI assistant': 'https://www.eposdirect.co.uk/ipad-android-cloud-pos',
+      'Recipe costing and stock': 'https://www.eposdirect.co.uk/epos-system-with-stock-management-uk',
+      'Apple, Android and Windows': 'https://www.eposdirect.co.uk/catalog/product/view/id/176/s/all-in-one-cloud-based-pos-software/'
     }
   },
   {
     id: 'zonal', name: 'Zonal', country: 'UK', base: 'Edinburgh',
     sectors: ['restaurant', 'pub'],
-    features: ['multi', 'stock', 'ordering', 'kitchen', 'loyalty', 'payments', 'handheld', 'tables', 'qr', 'shifts', 'kiosks', 'mobile'],
+    features: ['multi', 'stock', 'ordering', 'kitchen', 'loyalty', 'payments', 'handheld', 'tables', 'qr', 'shifts', 'kiosks', 'mobile', 'reservations', 'voice', 'recipes'],
     summary: 'Set group pricing, menus and promotions while keeping local venue controls.',
     tags: ['multi', 'payments', 'handheld'],
     fit: 'Larger pub, hotel and restaurant groups that need head-office oversight. This profile covers Aztec, Zonal’s group product.',
@@ -273,7 +303,10 @@ export const providers = [
       'Companies House': 'https://find-and-update.company-information.service.gov.uk/company/SC069596',
       'Handheld ordering': 'https://www.zonal.co.uk/products/epos/handheld-ordering/',
       'Kiosks': 'https://www.zonal.co.uk/products/online-ordering-systems/kiosks/',
-      'QR ordering': 'https://www.zonal.co.uk/products/online-ordering-systems/order-and-pay/'
+      'QR ordering': 'https://www.zonal.co.uk/products/online-ordering-systems/order-and-pay/',
+      'Reservations': 'https://www.zonal.co.uk/products/bookings/',
+      'Voice AI via AddSalt': 'https://www.zonal.co.uk/integrations/',
+      'Menu Manager recipe costing (PDF)': 'https://insights.zonal.co.uk/hubfs/2025%20Fact%20Sheets/Zonal%20-%20Menu%20Manager%20Fact%20Sheet.pdf'
     }
   },
   {
@@ -300,7 +333,7 @@ export const providers = [
   {
     id: 'posable', name: 'POSable', country: 'UK', base: 'Perranporth, Cornwall',
     sectors: ['retail'],
-    features: ['publicPrice', 'stock', 'multi', 'loyalty', 'offline', 'windows', 'payments', 'ai'],
+    features: ['publicPrice', 'stock', 'multi', 'loyalty', 'offline', 'windows', 'payments', 'ai', 'recipes'],
     summary: 'Take sales at stalls and pop-ups and check stock from a cloud dashboard.',
     tags: ['offline', 'stock', 'loyalty'],
     fit: 'Small shops and seasonal sellers who bring their own equipment and need to take cash in places with patchy reception.',
@@ -314,15 +347,16 @@ export const providers = [
       'Pricing': 'https://posable.co.uk/pricing/',
       'Offline use': 'https://posable.co.uk/posable-docs/does-posable-work-offline/',
       'About POSable': 'https://posable.co.uk/about-us/',
-      'Shop Floor AI stock orders': 'https://posable.co.uk/posable-docs/how-to-use-the-posable-shop-floor-app-for-stock-and-health-safety-checks/'
+      'Shop Floor AI stock orders': 'https://posable.co.uk/posable-docs/how-to-use-the-posable-shop-floor-app-for-stock-and-health-safety-checks/',
+      'Recipe ingredients and stock': 'https://posable.co.uk/posable-docs/can-i-manage-inventory-and-taxes-with-posable/'
     }
   },
   {
     id: 'posso', name: 'Posso', country: 'UK', base: 'Leicester',
     sectors: ['restaurant', 'cafe', 'takeaway', 'pub'],
-    features: ['publicPrice', 'multi', 'kitchen', 'ordering', 'offline', 'stock', 'loyalty', 'kiosks', 'payments', 'ai'],
+    features: ['publicPrice', 'multi', 'kitchen', 'ordering', 'offline', 'stock', 'loyalty', 'kiosks', 'payments', 'ai', 'reservations', 'voice', 'recipes'],
     summary: 'Bring counter, kiosk and takeaway orders together with a till and kitchen printer.',
-    tags: ['ordering', 'kiosks', 'kitchen'],
+    tags: ['voice', 'kiosks', 'kitchen'],
     fit: 'Takeaways and restaurants buying their first counter setup or adding self-service and delivery to a busy kitchen.',
     price: 'From £499 + £25/month',
     terms: 'The hardware bundle starts at £499 and the monthly licence at £25, both plus VAT. Delivery marketplace integration adds £45 a month. Card charges are separate.',
@@ -334,13 +368,15 @@ export const providers = [
       'UK pricing': 'https://www.posso.co.uk/epos-pricing-uk',
       'About Posso': 'https://www.posso.co.uk/about',
       'Posso Pay': 'https://www.posso.co.uk/pos',
-      'Phone orders via Dial4.food': 'https://www.posso.co.uk/dial4-food'
+      'Phone orders via Dial4.food': 'https://www.posso.co.uk/dial4-food',
+      'Bookings': 'https://www.posso.co.uk/epos-booking-system',
+      'Recipe costing and stock': 'https://www.posso.co.uk/posso-contract-data-warranty'
     }
   },
   {
     id: 'blinq', name: 'Blinq POS', country: 'UK', base: 'London',
     sectors: ['restaurant', 'cafe', 'pub', 'takeaway'],
-    features: ['publicPrice', 'stock', 'kitchen', 'ordering', 'payments', 'tables', 'qr', 'handheld'],
+    features: ['publicPrice', 'stock', 'kitchen', 'ordering', 'payments', 'tables', 'qr', 'handheld', 'reservations', 'recipes'],
     summary: 'Run table service, takeaway and delivery from an iPad, with separate prices for each.',
     tags: ['tables', 'qr', 'kitchen'],
     fit: 'Restaurants, cafés and bars that serve customers at tables and over the counter. Staff can move items between tables and split bills. Diners can also scan a QR code to order and pay.',
@@ -355,7 +391,10 @@ export const providers = [
       'UK App Store': 'https://apps.apple.com/gb/app/blinq-pos/id1518041705',
       'Kitchen display': 'https://blinqme.com/blinq-kds/',
       'QR ordering and payment': 'https://blinqme.com/blinq-customer/',
-      'Companies House': 'https://find-and-update.company-information.service.gov.uk/company/11788426'
+      'Companies House': 'https://find-and-update.company-information.service.gov.uk/company/11788426',
+      'Restaurant bookings in use': 'https://reservations.blinqme.com/reservation/the-white-hart-fdwm25fd',
+      'MarketMan integration': 'https://www.marketman.com/partner/blinq',
+      'Recipe costing via MarketMan': 'https://www.marketman.com/page/recipe-management-software'
     }
   },
   {
@@ -397,8 +436,9 @@ export function findSystems({query = '', category = 'all', country = '', filters
     (category === 'all' || p.sectors.includes(category)) &&
     filters.every(feature => p.features.includes(feature)) &&
     terms.every(term => {
-      if (['offline','ai','qr'].includes(term)) return p.features.includes(term)
+      if (['offline','qr','mcp','voice'].includes(term)) return p.features.includes(term)
       if (['us', 'uk', 'usa'].includes(term)) return p.country.toLowerCase() === term.slice(0,2)
+      if (term === 'ai') return p.features.includes('ai') || (terms.includes('voice') && p.features.includes('voice'))
       return index.get(p.id).includes(term)
     }))
   if (sort === 'name') results.sort((a,b) => a.name.localeCompare(b.name, 'en-GB'))

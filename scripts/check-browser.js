@@ -109,7 +109,8 @@ try {
     await page.getByLabel('Offline trading',{exact:true}).check()
     await button('Show results').click()
     assert.ok(await count() > 0)
-    assert.equal(await page.locator('.featured').isVisible(),false)
+    assert.equal(await page.locator('.featured').isVisible(),true)
+    assert.equal(await count(),providers.filter(p=>p.sectors.includes('retail') && p.features.includes('offline')).length)
     await page.locator('#search').fill('no match anywhere')
     assert.equal(await count(),0)
     await button('Reset search and filters').click()
@@ -227,7 +228,19 @@ try {
     await page.keyboard.press('Escape')
     await page.goto('/quadrant/#yessensei')
     await page.waitForSelector('#yessensei:not([hidden])')
-    for (const w of [320,390,720,761,960,980,1001,1100,1181,1440]) {
+    for (const row of quadrant.systems) {
+      const marker = page.locator('[data-point="'+row.id+'"]')
+      const coords = await marker.evaluate(el => {
+        const c = el.closest('.q-cell')
+        return [+c.dataset.x,+c.dataset.y]
+      })
+      assert.deepEqual(coords, [row.x,row.y])
+    }
+    const listing = quadrant.systems.find(p=>p.id==='yessensei')
+    assert.equal(await page.locator('#yessensei .confirmed').count(),listing.x+listing.y)
+    assert.match(await page.locator('#yessensei .q-score').first().textContent(),/Voice AI.*MCP support.*Cross-platform POS/s)
+    assert.match(await page.locator('#yessensei .q-score').last().textContent(),/Inventory management.*Staff and rota management.*Customer loyalty.*Offline trading.*Reservations.*Recipe management/s)
+    for (const w of [320,375,390,720,761,821,960,980,1001,1100,1181,1381,1440]) {
       await page.setViewportSize({width:w,height})
       await checkWidth()
       await page.locator('.q-plot').evaluate(el=>el.scrollIntoView({block:'center'}))

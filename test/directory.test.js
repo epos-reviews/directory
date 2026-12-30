@@ -27,14 +27,16 @@ test('Quadrant covers every system and counts each documented feature group once
   assert.deepEqual(data.systems.map(s=>s.id).sort(),[...byId.keys()].sort())
   for (const axis of ['x','y']) {
     const groups = axes[axis].groups
-    assert.equal(groups.length,5)
+    assert.equal(data.axes[axis].maximum,groups.length)
     assert.ok(groups.every(([, ...ids])=>ids.length && ids.every(id=>options[id])))
     for (const row of data.systems) {
       const p = byId.get(row.id)
       assert.equal(row[axis],coverage({...p,promoted:!p.promoted},axis).length)
-      assert.ok(row[axis] >= 0 && row[axis] <= 5)
+      assert.ok(row[axis] >= 0 && row[axis] <= groups.length)
     }
   }
+  assert.equal(axes.x.groups.length,8)
+  assert.equal(axes.y.groups.length,7)
   assert.deepEqual(coverage({features:['ordering','ecommerce','payments']},'x'),['Online orders'])
   assert.equal(coverage({features:[],promoted:true},'y').length,0)
 })
@@ -46,7 +48,8 @@ test('Promotion is disclosed and does not bypass filters or explicit sorting', (
   assert.equal(Object.values(first.sources)[0], 'https://yessensei.io/')
   assert.ok(findSystems({filters:['publicPrice']}).includes(first))
   assert.match(first.terms,/£5,000.*0\.2%/)
-  assert.ok(!findSystems({filters:['offline']}).includes(first))
+  assert.ok(findSystems({filters:['offline','loyalty','voice','mcp','reservations','stock','shifts','recipes','devices']}).includes(first))
+  assert.ok(!findSystems({category:'retail',filters:['wholesale']}).includes(first))
   assert.notEqual(findSystems({sort:'name'})[0].id,first.id)
   assert.equal(findSystems()[0],first)
 })
@@ -69,6 +72,15 @@ test('Country means home market, independent of UK availability', () => {
 test('Demo questions do not turn unverified capabilities into search results', () => {
   for (const key of ['offline','ai','qr']) assert.deepEqual(findSystems({query:key}),findSystems({filters:[key]}))
   assert.deepEqual(findSystems({query:'US'}),findSystems({country:'US'}))
+})
+
+test('Search terms for new capabilities find the same products as their filters',()=>{
+  for (const [query,key] of Object.entries({
+    'voice AI':'voice', 'MCP':'mcp', 'model context protocol':'mcp', 'any device':'devices',
+    'reservations':'reservations', 'inventory':'stock', 'recipe costing':'recipes', 'staff rotas':'shifts'
+  })) {
+    assert.deepEqual(findSystems({query}).map(p=>p.id),findSystems({filters:[key]}).map(p=>p.id),query)
+  }
 })
 
 test('Quick filters use the same feature IDs as cards and search', () => {

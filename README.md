@@ -17,7 +17,11 @@ npm run build
 npm start
 ```
 
-Open [localhost on port 4173](http://127.0.0.1:4173/). Run the build again after editing source files. The output in `dist/` works on static hosting with directory indexes. There are no server functions, API keys, analytics scripts or runtime dependencies.
+Open [localhost on port 4173](http://127.0.0.1:4173/). Run the build again after editing source files. The output in `dist/` works on static hosting with directory indexes. The site uses no server functions or private API keys.
+
+### Optional analytics
+
+The production build uses the public GA4 measurement ID from `GA_MEASUREMENT_ID`. Leave it unset to build without the analytics controls. Only the live HTTPS domain epos.reviews can load the Google tag, and only after a visitor opts in. Keep enhanced measurement off in the web stream. The site sends one explicit page view for the canonical page URL and excludes the referrer. The footer lets visitors withdraw consent. See [Privacy and cookies](https://epos.reviews/methodology/#privacy).
 
 ## Checks
 
@@ -26,6 +30,7 @@ npm test
 npm ci
 npx playwright install chromium
 npm run test:browser
+npm run test:analytics
 ```
 
 The browser suite builds the site, serves it on a temporary loopback port, checks desktop and mobile flows, runs axe on the directory and comparison, and opens each profile with JavaScript disabled.

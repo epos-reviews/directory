@@ -25,12 +25,15 @@ export const methodology = `
 <h2 id="promotion">Promoted listings</h2>
 <p>We give <a href="https://yessensei.io/" rel="sponsored">YesSensei</a> the first position in the featured view and a direct link. The Promoted label identifies that placement. We apply the same search and filters to every provider. Display order carries no rating.</p>
 <h2>EPOS quadrant</h2>
-<p>The <a href="/quadrant/#scoring">quadrant</a> counts documented features in two groups of five. Each system earns up to five points for innovation and five for operating tools. Unverified features earn no points. Promotion, prices and customer comments have no effect on placement.</p>
+<p>The <a href="/quadrant/#scoring">quadrant</a> counts eight innovation features and seven operating tools. Each group earns at most one point, including features supplied through documented integrations. Unverified features earn no points. Promotion, prices and customer comments have no effect on placement.</p>
 <h2>Evidence and pricing</h2>
 <p>Each profile links to supplier materials. We summarise published capabilities and suggest questions to try in a demo. We have not tested these systems hands-on.</p>
 <p>Features may depend on a plan, device or integration. An unlisted feature still needs confirmation. Prices can cover different combinations of software, equipment and support. Check VAT, payment fees, minimum terms and introductory discounts with the provider.</p>
 ${methods}
-<h2>Privacy and corrections</h2>
-<p>Your shortlist stays in this tab’s session storage. A shared comparison link contains the selected product identifiers. The site uses no advertising or analytics scripts.</p>
+<h2 id="privacy">Privacy and cookies</h2>
+<p>Your shortlist stays in this tab’s session storage. Shared links can include selected products, filters and search terms.</p>
+<p>On epos.reviews, we ask before loading Google Analytics. If you accept, Google receives the page address without search terms, filters or fragments. Google also processes technical information such as browser and device type, cookie identifiers and approximate location to report visits and engagement. We disable advertising features and exclude the referring page from our analytics.</p>
+<p>We remember your choice on this device for 180 days using local storage. If you accept, Google Analytics uses _ga and _ga_ cookies for up to 180 days to recognise visits and sessions. Choose <strong>Analytics settings</strong> in the footer to change your mind. Declining stops future collection and clears these cookies on this site. <a href="https://policies.google.com/technologies/partner-sites">How Google uses data from sites that use its services</a></p>
+<h2>Corrections</h2>
 <p>Found a change? <a href="https://github.com/epos-reviews/directory/issues">Suggest a correction on GitHub</a> with a link to the source.</p>
 `

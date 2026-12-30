@@ -3,6 +3,7 @@ node_modules
 dist
 test
 scripts/check-browser.js
+scripts/check-analytics.js
 *.md
 .git
 .env*

@@ -116,7 +116,7 @@ kbd{border:1px solid var(--line);border-radius:6px;padding:2px 9px;background:#f
 .switch button{color:var(--muted);height:30px;width:36px;border-radius:6px}
 .switch button:hover{color:var(--blue)}
 .switch button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #1a306a22;color:var(--blue)}
-.quick{gap:14px;color:var(--muted);font-size:14px;font-weight:620;margin:-4px 0 18px}
+.quick{gap:14px;align-items:baseline;color:var(--muted);font-size:14px;font-weight:620;margin:-4px 0 18px}
 .feature-strip{display:flex;align-items:center;flex-wrap:wrap;gap:7px;min-width:0}
 .feature-strip button{border:1px solid var(--line);border-radius:8px;min-height:34px;padding:5px 11px;
   flex:none;font-size:13.5px;font-weight:570;gap:5px;color:#324057;background:white}

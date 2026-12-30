@@ -8,6 +8,8 @@ import { faqPage, homeFAQ } from './faq.js'
 import { feedbackBody, contributeBand, contributePage, repo } from './community.js'
 
 const origin = new URL(process.env.SITE_URL || 'https://epos.reviews').origin
+const analyticsId = process.env.GA_MEASUREMENT_ID?.trim()
+if (analyticsId && !/^G-[A-Z0-9]{6,20}$/.test(analyticsId)) throw Error('Invalid GA_MEASUREMENT_ID')
 const date = new Date(checked).toLocaleDateString('en-GB', {dateStyle: 'long', timeZone: 'UTC'})
 const paths = []
 const nav = {'/':'Directory','/quadrant/':'Quadrant','/buying-guide/':'Buying guide','/faq/':'FAQs','/methodology/':'How we compare'}
@@ -40,6 +42,8 @@ function shell(path, title, description, main) {
   <link rel="stylesheet" href="/community.css">
   ${path === '/quadrant/' ? '<link rel="stylesheet" href="/quadrant.css"><script type="module" src="/quadrant.js"></script>' : ''}
   <script type="module" src="/app.js"></script>
+  ${analyticsId ? `<link rel="stylesheet" href="/analytics.css">
+  <script type="module" id="analytics-loader" src="/analytics.js" data-id="${analyticsId}"></script>` : ''}
   ${path === '/faq/' ? '<script type="module" src="/faq.js"></script>' : ''}
 </head>
 <body>
@@ -59,8 +63,13 @@ function shell(path, title, description, main) {
 <footer><div class="wrap">
   <div class="footer-main">${wordmark}<nav aria-label="Footer">${links}<a href="/contribute/">Contribute</a>${github}</nav></div>
   <div class="fine"><span>Provider information checked ${date}. <a href="/data/systems.json">Systems JSON</a> · <a href="/data/faq.json">FAQs JSON</a></span>
+  ${analyticsId ? '<button type="button" id="analytics-settings" aria-controls="analytics-banner" hidden>Analytics settings</button>' : ''}
   <a href="${repo}/issues">Suggest a change ${icon('external',15)}</a></div>
 </div></footer>
+${analyticsId ? `<section id="analytics-banner" aria-label="Analytics cookies" tabindex="-1" hidden>
+  <p><strong id="analytics-status"></strong>May we use Google Analytics cookies to see which pages people visit and improve this directory? <a href="/methodology/#privacy">Privacy details</a></p>
+  <div><button type="button" id="analytics-decline">Decline</button><button type="button" id="analytics-accept">Accept</button></div>
+</section>` : ''}
 <div class="tray" hidden><div id="selected"></div><button type="button" class="primary" data-open-compare>Compare <span class="count"></span> ${icon('right')}</button></div>
 <dialog id="comparison" aria-labelledby="compare-title">
   <div class="dialog-head"><h2 id="compare-title">Compare systems</h2><button class="x" aria-label="Close comparison" data-close>${icon('close',24)}</button></div>
@@ -170,7 +179,7 @@ function profile(p) {
     <p>${p.terms}</p>
     <h2>Hardware</h2><p>${p.hardware}</p>
     <h2>Offline trading</h2><p>${p.offline ? offlineInfo(p) + ' Confirm card acceptance with your payment provider.' : 'Ask which till functions work without internet and whether you can still accept card payments.'}</p>
-    <h2>Features</h2><ul class="profile-features">${p.features.filter(key => !['publicPrice','offline'].includes(key)).map(key=>`<li><a href="/?feature=${key}#results">${options[key]}</a></li>`).join('')}</ul>
+    <h2>Features</h2><ul class="profile-features">${p.features.filter(key => key !== 'publicPrice').map(key=>`<li><a href="/?feature=${key}#results">${options[key]}</a></li>`).join('')}</ul>
     <p class="small">Availability varies by plan. Some features need extra equipment or integrations.</p>
     <h2>What to ask in a demo</h2><p>${p.check}</p>
     <h2>Sources</h2><p class="small">Checked ${date}. ${p.promoted ? 'YesSensei has a promoted listing. ' : ''}<a href="/methodology/">How we compare</a></p>
