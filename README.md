@@ -1,6 +1,6 @@
 # epos.reviews
 
-[Browse the directory](https://epos.reviews/) · [Compare YesSensei and Toast](https://epos.reviews/?compare=yessensei,toast) · [Suggest a correction](https://github.com/malapheev/epos.reviews/issues)
+[Browse the directory](https://epos.reviews/) · [Compare YesSensei and Toast](https://epos.reviews/?compare=yessensei,toast) · [Suggest a correction](https://github.com/epos-reviews/directory/issues)
 
 A UK buying guide for electronic point of sale systems in hospitality and retail. Find systems by business type, company country and published features. Compare up to three providers and share a link to the shortlist.
 

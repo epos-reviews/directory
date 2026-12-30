@@ -2,7 +2,7 @@
 
 ## Suggest a change without code
 
-Search [open issues](https://github.com/malapheev/epos.reviews/issues) first. [Open an issue](https://github.com/malapheev/epos.reviews/issues/new) or add evidence to an existing one. Include the affected page, a specific correction or question, a dated public source and any relationship to the supplier. Issues and pull requests are public. Keep payment details, customer data, private support messages and credentials out of submissions.
+Search [open issues](https://github.com/epos-reviews/directory/issues) first. [Open an issue](https://github.com/epos-reviews/directory/issues/new) or add evidence to an existing one. Include the affected page, a specific correction or question, a dated public source and any relationship to the supplier. Issues and pull requests are public. Keep payment details, customer data, private support messages and credentials out of submissions.
 
 ## Edit the site
 
@@ -29,4 +29,4 @@ npm run test:browser
 
 The browser tests build the static site and preview it locally. Inspect the changed pages at phone and desktop widths. Check any external evidence links by hand. Keep the directory-wide review date unchanged unless you rechecked the full directory.
 
-Commit the source changes and push your branch to your fork. Open a pull request against [main](https://github.com/malapheev/epos.reviews/pulls) with a short summary, source links, affiliations, test results and screenshots for visual changes. You do not need production credentials to contribute.
+Commit the source changes and push your branch to your fork. Open a pull request against [main](https://github.com/epos-reviews/directory/pulls) with a short summary, source links, affiliations, test results and screenshots for visual changes. You do not need production credentials to contribute.

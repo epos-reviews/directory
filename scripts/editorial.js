@@ -30,5 +30,5 @@ export const methodology = `
 ${methods}
 <h2>Privacy and corrections</h2>
 <p>Your shortlist stays in this tab’s session storage. A shared comparison link contains the selected product identifiers. The site uses no advertising or analytics scripts.</p>
-<p>Found a change? <a href="https://github.com/malapheev/epos.reviews/issues">Suggest a correction on GitHub</a> with a link to the source.</p>
+<p>Found a change? <a href="https://github.com/epos-reviews/directory/issues">Suggest a correction on GitHub</a> with a link to the source.</p>
 `

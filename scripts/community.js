@@ -1,7 +1,7 @@
 import { icon } from '../public/ui.js'
 import { feedback } from '../public/feedback.js'
 
-export const repo = 'https://github.com/malapheev/epos.reviews'
+export const repo = 'https://github.com/epos-reviews/directory'
 const issues = repo + '/issues'
 
 const trustpilotProfiles = {
