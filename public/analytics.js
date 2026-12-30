@@ -17,13 +17,16 @@ if (location.origin === 'https://epos.reviews') {
     gtag('consent', 'default', {
       analytics_storage:'granted', ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied'
     })
-    gtag('js', new Date())
     // The directory URL can contain searches, filter terms and shared shortlists.
     const page = {page_location:canonical.href, page_referrer:'', ignore_referrer:true}
-    gtag('config', id, {
+    const settings = {
       ...page, send_page_view:false, allow_google_signals:false, allow_ad_personalization_signals:false,
       cookie_domain:'none', cookie_expires:lifetime, cookie_update:false, cookie_flags:'SameSite=Lax;Secure'
-    })
+    }
+    // This web stream can initialise on the js command, before the per-ID config.
+    gtag('set', settings)
+    gtag('js', new Date())
+    gtag('config', id, settings)
     gtag('event','page_view',page)
     const tag = document.createElement('script')
     tag.async = true
