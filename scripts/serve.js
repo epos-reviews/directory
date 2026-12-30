@@ -2,7 +2,7 @@ import {createServer} from 'node:http'
 import {readFile} from 'node:fs/promises'
 import {resolve, extname, sep} from 'node:path'
 
-const types = {'.js':'text/javascript', '.css':'text/css', '.html':'text/html', '.webp':'image/webp', '.woff2':'font/woff2', '.svg':'image/svg+xml', '.xml':'application/xml'}
+const types = {'.js':'text/javascript', '.css':'text/css', '.html':'text/html', '.webp':'image/webp', '.woff2':'font/woff2', '.svg':'image/svg+xml', '.xml':'application/xml', '.json':'application/json', '.txt':'text/plain; charset=utf-8'}
 const root = resolve('dist')
 export function serve(port = 0) {
   return createServer(async (req,res) => {

@@ -9,7 +9,7 @@ Search [open issues](https://github.com/malapheev/epos.reviews/issues) first. [O
 1. Fork the repository, clone your fork and enter the project directory.
 2. Run `git switch -c update-provider` or choose a descriptive branch name.
 3. Use Node.js 22.18 or newer. Run `npm ci`, then `npm run build` and `npm start`. Visit [the local site](http://127.0.0.1:4173/). Rebuild after editing. Never edit generated files in `dist/`.
-4. Make one focused change and check the evidence against the [methodology](https://epos-reviews.vercel.app/methodology/).
+4. Make one focused change and check the evidence against the [methodology](https://epos.reviews/methodology/).
 
 | Change | Source file and evidence |
 | --- | --- |

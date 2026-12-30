@@ -9,7 +9,7 @@ const providerSource = (id, name) => {
   return [name.includes(provider.name) ? name : provider.name + ' · ' + name, url]
 }
 
-const references = {
+export const references = {
   sensei: providerSource('yessensei','YesSensei'),
   restaurant: providerSource('yessensei','Restaurant features and pricing'),
   senseiPay: providerSource('yessensei','Payments'),

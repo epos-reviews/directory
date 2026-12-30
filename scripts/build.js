@@ -2,10 +2,11 @@ import { cp, mkdir, writeFile } from 'node:fs/promises'
 import { categories, countries, options, providers, checked } from '../public/directory.js'
 import { icon, logo, locationLabel, systemPath, visit, offlineInfo } from '../public/ui.js'
 import { guide, methodology } from './editorial.js'
+import { buildDiscovery, discoveryHead } from './discovery.js'
 import { faqPage, homeFAQ } from './faq.js'
 import { feedbackBody, contributeBand, contributePage, repo } from './community.js'
 
-const origin = new URL(process.env.SITE_URL || 'https://epos-reviews.vercel.app').origin
+const origin = new URL(process.env.SITE_URL || 'https://epos.reviews').origin
 const date = new Date(checked).toLocaleDateString('en-GB', {dateStyle: 'long', timeZone: 'UTC'})
 const paths = []
 const nav = {'/':'Directory','/buying-guide/':'Buying guide','/faq/':'FAQs','/methodology/':'How we compare'}
@@ -31,6 +32,7 @@ function shell(path, title, description, main) {
   <meta property="og:type" content="website">
   <meta property="og:url" content="${origin}${path}">
   ${path === '/404.html' ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${origin}${path}">`}
+  ${discoveryHead(origin,path,title,description)}
   <link rel="icon" type="image/svg+xml" href="/receipt.svg">
   <link rel="preload" as="font" href="/fonts/dm-sans.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
@@ -54,7 +56,7 @@ function shell(path, title, description, main) {
 <main id="main">${main}</main>
 <footer><div class="wrap">
   <div class="footer-main">${wordmark}<nav aria-label="Footer">${links}<a href="/contribute/">Contribute</a>${github}</nav></div>
-  <div class="fine"><span>Provider information checked ${date}.</span>
+  <div class="fine"><span>Provider information checked ${date}. <a href="/data/systems.json">Systems JSON</a> · <a href="/data/faq.json">FAQs JSON</a></span>
   <a href="${repo}/issues">Suggest a change ${icon('external',15)}</a></div>
 </div></footer>
 <div class="tray" hidden><div id="selected"></div><button type="button" class="primary" data-open-compare>Compare <span class="count"></span> ${icon('right')}</button></div>
@@ -185,5 +187,6 @@ await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${paths.map(path => `  <url><loc>${origin}${path}</loc></url>`).join('\n')}
 </urlset>`)
-await writeFile('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`)
+await buildDiscovery(origin)
+await writeFile('dist/robots.txt', `User-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`)
 console.log(`Built ${paths.length} static pages + 404 for ${origin}`)

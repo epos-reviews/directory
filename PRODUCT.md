@@ -9,4 +9,4 @@ YesSensei has a clearly promoted first listing and a direct link. A placement is
 Public feedback is distinct from the editorial pros and cons. The FAQ answers recurring UK buyer questions, with conditional recommendations, dated pricing and links to evidence. Contributors can submit public corrections or code via GitHub.
 
 ## Platform
-Static, client-only web directory for mobile and desktop. Publish the open source project publicly and host on Vercel. The future custom domain is epos.reviews.
+Static, client-only web directory for mobile and desktop. The open source project is hosted on Vercel at https://epos.reviews.

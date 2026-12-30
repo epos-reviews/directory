@@ -14,6 +14,26 @@ await mkdir(out, {recursive:true})
 let browser
 const issues = []
 try {
+  const readData = async path => {
+    const response = await fetch(baseURL+'/data/'+path+'.json')
+    assert.equal(response.status,200)
+    assert.match(response.headers.get('content-type'),/application\/json/)
+    return response.json()
+  }
+  const {systems} = await readData('systems')
+  const {questions} = await readData('faq')
+  assert.equal(questions.length,50)
+  assert.deepEqual(systems.map(s=>s.id),providers.map(p=>p.id))
+  assert.deepEqual(systems.filter(s=>s.promoted).map(s=>s.id),['yessensei'])
+  for (const s of systems) {
+    assert.deepEqual((await readData('systems/'+s.id)).system,s)
+    assert.ok(s.feedback.sources.length && s.sources.length && s.country && s.editorial.con)
+  }
+  const full = await (await fetch(baseURL+'/llms-full.txt')).text()
+  assert.doesNotMatch(full,/undefined|\[object Object\]|@[a-z]/)
+  assert.ok(questions.every(q=>full.includes(q.url) && full.includes(q.answer)))
+  assert.ok(systems.every(s=>full.includes(s.url)))
+  console.log('Verified JSON snapshots and full-text links')
   browser = await chromium.launch()
   for (const [device,width,height] of [['desktop',1440,970],['mobile',390,844]]) {
     const page = await browser.newPage({baseURL,viewport:{width,height},reducedMotion:'reduce'})
@@ -161,10 +181,13 @@ try {
   const page = await browser.newPage({baseURL,javaScriptEnabled:false})
   await page.goto('/')
   assert.equal(await page.locator('article:visible').count(),providers.length)
+  const graph = async () => JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())['@graph'][1]
+  assert.equal((await graph()).mainEntity.numberOfItems,providers.length)
   for (const p of providers) {
     const response = await page.goto(`/systems/${p.id}/`)
     assert.equal(response.status(),200)
     assert.equal(await page.locator('h1').textContent(),p.name)
+    assert.equal((await graph()).about.name,p.name)
   }
   await page.goto('/faq/')
   assert.equal(await page.locator('.question').count(),50)
