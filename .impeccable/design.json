@@ -1,0 +1,32 @@
+{
+  "name": "epos.reviews",
+  "source": "public/style.css",
+  "tokens": {
+    "--ink": "#101d39",
+    "--muted": "#516079",
+    "--paper": "#fff",
+    "--light": "#eef4ff",
+    "--pale": "#f3f6fa",
+    "--blue": "#2355e8",
+    "--deep": "#1645cc",
+    "--line": "#dce2ec",
+    "--radius": "16px",
+    "--control": "10px"
+  },
+  "typography": {
+    "family": "DM Sans",
+    "body": "16px/1.5",
+    "hero": "clamp(42px,4.4vw,62px)",
+    "reading": "18px/1.7"
+  },
+  "layout": {
+    "directory": "1200px",
+    "reading": "760px",
+    "breakpoints": [
+      "1140px",
+      "960px",
+      "700px",
+      "380px"
+    ]
+  }
+}

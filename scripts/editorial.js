@@ -1,0 +1,31 @@
+export const guide = `
+<p>A till has to work through Saturday lunch and the Monday stocktake. Before booking demos, write down your busiest shift, the devices you already own and a task your current setup makes difficult.</p>
+<h2>Compare the same basket</h2>
+<p>Ask each supplier to price the same number of sites, tills, handhelds, printers and kitchen screens. Request the cost of setup, data migration, staff training, add-ons, support and contract exit. Check whether you can keep your existing card provider.</p>
+<p>Use your actual monthly card turnover and transaction count to compare payment fees. Put quotes on the same VAT basis and use the same period for each. Include any price increase after an introductory offer.</p>
+<h2>What a year could cost</h2>
+<p>Imagine a shop taking £10,000 a month by card, with no fixed fee per transaction. Here are two fictional quotes, both excluding VAT.</p>
+<ul>
+<li><strong>Quote A</strong> costs £300 upfront, £30 a month and 1.5% of card sales. The first year costs £2,460.</li>
+<li><strong>Quote B</strong> costs £600 upfront, £45 a month and 1% of card sales. The first year costs £2,340.</li>
+</ul>
+<p>The lower card rate saves £600 over the year. After the extra upfront and monthly charges, the shop saves £120 with quote B.</p>
+<h2>Run a shift in the demo</h2>
+<p>For hospitality, enter a modified order, send it to two kitchen stations and split the bill. Sell out of an item and watch what happens on delivery apps.</p>
+<p>For retail, receive a delivery, scan a discounted item and exchange it at another branch. Check how quickly the stock count changes.</p>
+<p>Ask what still works when the internet goes down. Check cash sales, card acceptance and kitchen printing separately. Find out who answers support calls during your busiest hours.</p>
+`
+
+export const methodology = `
+<p>epos.reviews compares electronic point of sale systems available to UK shops and hospitality businesses. We include UK companies and international providers with a UK offering.</p>
+<h2>Company country</h2>
+<p>The country label identifies the home country of the company behind the product. We use company information and public records, including Companies House. A city indicates a company office or base. Use the UK filter to focus on domestic providers. All prices refer to UK offers.</p>
+<h2 id="promotion">Promoted listings</h2>
+<p>We give <a href="https://yessensei.io/" rel="sponsored">YesSensei</a> the first position in the featured view and a direct link. The Promoted label identifies that placement. We apply the same search and filters to every provider. Display order carries no rating.</p>
+<h2>Evidence and pricing</h2>
+<p>Each profile links to supplier materials. We summarise published capabilities and suggest questions to try in a demo. We haven’t tested the systems hands-on or collected customer ratings.</p>
+<p>Features may depend on a plan, device or integration. An unlisted feature still needs confirmation. Prices can cover different combinations of software, equipment and support. Check VAT, payment fees, minimum terms and introductory discounts with the provider.</p>
+<h2>Privacy and corrections</h2>
+<p>Your shortlist stays in this tab’s session storage. A shared comparison link contains the selected product identifiers. The site uses no advertising or analytics scripts.</p>
+<p>Found a change? <a href="https://github.com/malapheev/epos.reviews/issues">Suggest a correction on GitHub</a> with a link to the source.</p>
+`

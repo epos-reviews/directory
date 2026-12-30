@@ -1,0 +1,46 @@
+# epos.reviews
+
+[Browse the directory](https://epos-reviews.vercel.app/) · [Compare YesSensei and Toast](https://epos-reviews.vercel.app/?compare=yessensei,toast) · [Suggest a correction](https://github.com/malapheev/epos.reviews/issues)
+
+A UK buying guide for electronic point of sale systems in hospitality and retail. Find systems by business type, company country and published features. Compare up to three providers and share a link to the shortlist.
+
+**Placement disclosure** — YesSensei has the first promoted listing and a direct link. Feature filters and user-selected sorting apply equally to every provider. The profiles summarise supplier documentation. Read the [methodology](https://epos-reviews.vercel.app/methodology/) for coverage and limitations.
+
+## Run locally
+
+Use Node.js 22.18 or newer. The build and preview use only Node built-ins.
+
+```sh
+npm run build
+npm start
+```
+
+Open [localhost on port 4173](http://127.0.0.1:4173/). Run the build again after editing source files. The output in `dist/` works on static hosting with directory indexes. There are no server functions, API keys, analytics scripts or runtime dependencies.
+
+## Checks
+
+```sh
+npm test
+npm ci
+npx playwright install chromium
+npm run test:browser
+```
+
+The browser suite builds the site, serves it on a temporary loopback port, checks desktop and mobile flows, runs axe on the directory and comparison, and opens each profile with JavaScript disabled.
+
+## How to contribute
+
+1. Edit [the provider records](public/directory.js). Choose a unique lowercase slug and add the company country, a UK product link and evidence for pricing and feature claims. The country describes the provider’s home market. List only products available in the UK.
+2. Name the plan, subscription period, required equipment and known fees. Explain the difference between offline till use and offline card payments. Leave an unverified feature out of the filters.
+3. Add the matching WebP icon in `public/brands/` and record its provenance in [ASSETS.md](ASSETS.md). Review the profile, filters and comparison in a browser.
+4. Run the checks and submit a pull request with source links. Update the directory-wide check date only after reviewing all entries.
+
+[The build](scripts/build.js) generates the directory, provider pages, buying guide, methodology, 404, sitemap and robots file. [Browser code](public/app.js) manages search, filters and the comparison. The shortlist uses session storage. Shared comparisons carry public provider IDs in the URL.
+
+## Hosting and future domain
+
+[vercel.json](vercel.json) builds with Node and serves only `dist/`. The default canonical origin is `https://epos-reviews.vercel.app`. After acquiring the intended domain, connect it in Vercel, verify the assigned DNS records, set the production build variable `SITE_URL=https://epos.reviews` and redeploy. This updates canonical URLs, social metadata, the sitemap and robots file. Redirect the previous hostname once the new domain works.
+
+## Licence
+
+The project code is available under the [MIT licence](LICENSE). Provider trademarks belong to their respective owners. See [asset credits](ASSETS.md) for the font and brand assets.

@@ -1,0 +1,8 @@
+node_modules
+.impeccable
+dist
+test
+scripts/check-browser.js
+*.md
+.git
+.env*

@@ -1,0 +1,9 @@
+.DS_Store
+.vercel
+.env*
+node_modules/
+dist/
+.impeccable/*
+!.impeccable/design.json
+test-results/
+playwright-report/
