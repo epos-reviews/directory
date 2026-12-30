@@ -1,0 +1,143 @@
+/* Shared disclosure rows, sources and profile notes */
+summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:hover,details[open]>summary{color:var(--deep)}
+summary svg{transition:transform .15s;color:var(--blue)}
+details[open]>summary svg{transform:rotate(180deg)}
+.citations{display:flex;flex-wrap:wrap;gap:5px 18px;line-height:1.65;font-size:14px}
+.citations a{display:inline;color:var(--deep);overflow-wrap:anywhere}
+.citations svg{display:inline;vertical-align:-2px}
+.quick-feedback{border-top:1px solid var(--line);font-size:14px}
+.quick-feedback summary{padding:13px 0;color:#364765;font-weight:610}
+.quick-feedback[open] summary,.quick-feedback summary:hover{color:var(--deep)}
+.quick-feedback[open]{padding-bottom:16px}
+.verdict dl,.verdict dd{margin:0}
+.verdict dl{display:grid;gap:14px}
+.verdict dt,.customer strong{color:var(--ink);font-weight:730}
+.verdict dt{display:flex;align-items:center;gap:7px}
+.verdict dt::before{content:"+";background:#e2f6ed;color:#12614b;width:20px;height:20px;display:inline-grid;place-content:center;font-size:17px;line-height:1;font-weight:650;border-radius:50%}
+.verdict dl div+div dt::before{content:"−";color:#993e16;background:#fff0e4}
+.verdict dd,.verdict .customer p{margin:4px 0;color:#354865;font-size:inherit;line-height:1.58}
+.customer{border-top:1px solid var(--line);margin-top:17px;padding-top:15px}
+.customer .citations{margin-top:10px}
+.quick-feedback .citations{font-size:13px}
+.profile .verdict{font-size:16px;margin-top:20px}
+.profile .verdict dl{grid-template-columns:1fr 1fr;gap:32px}
+.profile .customer{padding-top:20px}
+.profile .customer strong{font-size:18px}
+.list .quick-feedback{grid-column:1/-1;grid-row:4}
+.list .quick-feedback:not([open]) summary{padding-bottom:0}
+.list .quick-feedback dl{grid-template-columns:repeat(2,1fr)}
+#systems:not(.list){align-items:start}
+#systems:not(.list) .provider{height:100%}
+#systems:not(.list):has(.quick-feedback[open]) .provider{height:auto}
+#systems:not(.list):has(.quick-feedback[open]) .provider:not(:has(.quick-feedback[open])){align-self:start}
+/* Directory wrap-up */
+.home-faq{margin:54px 0 68px;display:grid;grid-template-columns:32% 1fr;gap:9%;border-top:1px solid var(--line);padding-top:52px}
+.home-faq h2{font-size:clamp(28px,2.6vw,36px);max-width:14ch}
+.home-faq>div:first-child p,.contribute-band p{color:var(--muted);font-size:16px;line-height:1.6;margin-top:15px}
+.all-questions,.help-link a,.community-links,.contribute-band,.contribute-band>div+div,.contribute-band a,.community-links a,.faq-compare,.permalink{
+ display:inline-flex;align-items:center;gap:8px
+}
+.all-questions{margin-top:18px;font-weight:650}
+.home-faq .question:first-child summary{padding-top:5px}
+.contribute-band{width:100%;background:var(--light);border-radius:var(--radius);padding:36px 42px;justify-content:space-between;gap:28px}
+.contribute-band p{margin-top:8px;max-width:56ch}
+.contribute-band>div+div,.community-links{gap:24px;font-weight:630;flex-wrap:wrap}
+.contribute-band a{white-space:nowrap}
+a.primary:hover{text-decoration:none}
+.contribute ol{padding-left:24px;color:#384965}
+.contribute li{padding-left:6px;margin:12px 0}
+.contribute li::marker{color:var(--blue);font-weight:700}
+.contribute code{font-size:.92em}
+.community-links{margin:12px 0;font-size:16px}
+/* The buyers’ FAQ */
+.faq-intro{background:var(--light);border-bottom:1px solid #dfe9fb}
+.faq-intro .wrap{display:flex;justify-content:space-between;align-items:center;gap:32px;padding:52px 0}
+.faq-intro h1{font-size:clamp(35px,3.5vw,49px);font-weight:780;letter-spacing:-.04em}
+.faq-intro h1 span{color:var(--blue)}
+.faq-intro p{text-wrap:balance;color:#455573;font-size:17px;margin-top:10px}
+.faq-intro .search{margin:0;width:39%;flex:none}
+body:has(.faq-layout,.contribute) .tray{display:none}
+body:has(.faq-layout,.contribute){padding-bottom:0}
+.faq-layout{display:grid;grid-template-columns:minmax(240px,25%) minmax(0,1fr);align-items:start;gap:8%;padding-top:40px}
+.topic-panel{position:sticky;top:22px}
+.topic-panel nav{display:grid;gap:5px}
+.topic-panel nav a{display:flex;align-items:center;justify-content:space-between;color:#354865;font-weight:570;gap:12px;padding:12px 16px;border-radius:9px}
+.topic-panel nav a:hover{background:var(--pale);text-decoration:none}
+.topic-panel nav a[aria-current]{background:#e9f0ff;color:var(--deep);font-weight:700}
+.topic-panel nav span{font-variant-numeric:tabular-nums;font-weight:590;font-size:14px}
+.topic-panel p{font-size:14px;line-height:1.65;color:var(--muted);border-top:1px solid var(--line);margin-top:20px;padding:18px 8px}
+.topic-panel a,.faq-status button,.answer a{font-weight:600}
+.topic-dropdown{display:none}
+#answers{width:100%;max-width:780px}
+.faq-status{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--muted);margin:10px 0 24px}
+.faq-status button{color:var(--deep)}
+.faq-status button:hover{text-decoration:underline}
+.topic{margin-bottom:48px}
+.topic h2{font-size:28px;font-weight:740;margin-bottom:16px;letter-spacing:-.03em}
+.question{border-bottom:1px solid var(--line);scroll-margin-top:28px}
+.question summary{font-size:18px;font-weight:650;line-height:1.45;letter-spacing:-.013em;padding:21px 0}
+.answer{padding:0 25px 23px 0;color:#374967;font-size:16px;line-height:1.66}
+.answer p{max-width:72ch}
+.answer p+p{margin-top:12px}
+.disclosure{font-size:.86em;color:#425576}
+.answer .faq-compare{margin-top:16px;font-size:15px}
+.answer .citations{margin-top:14px;font-size:13px}
+.answer .citations a,.answer .permalink{color:var(--muted);font-weight:500}
+.answer .permalink{margin-top:14px;font-size:13px}
+.answer .citations a:hover,.answer .permalink:hover{color:var(--deep)}
+.help-link,#no-answers{margin-top:36px;background:var(--pale);padding:22px 24px;border-radius:12px}
+.help-link a{font-weight:620}
+#no-answers p{color:var(--muted);margin:12px 0 20px}
+@media (max-height:710px){.topic-panel{position:static}}
+@media (max-width:1100px){
+ .faq-layout,.home-faq{gap:5%}
+ .contribute-band{padding:30px}
+}
+@media (min-width:961px) and (max-width:1100px){
+ .mast-inner{gap:24px}
+ .mast nav{gap:17px}
+ .actions{gap:14px}
+}
+@media (max-width:960px){
+ .faq-intro .wrap{flex-direction:column;align-items:start;gap:22px;padding:34px 0}
+ .faq-intro .search{width:100%}
+ .faq-layout{gap:4%}
+ .topic-panel nav a{padding-inline:10px;font-size:15px}
+ .home-faq{grid-template-columns:1fr;gap:30px;margin-block:32px 42px;padding-top:32px}
+ .home-faq h2{max-width:none}
+ .contribute-band{align-items:start;flex-direction:column}
+ .home-faq>div:first-child p,.all-questions{margin-top:8px}
+}
+@media (max-width:800px){
+ .faq-layout{display:block;padding-top:20px}
+ .topic-panel{position:static}
+ .ready .topic-dropdown{display:flex;align-items:center;position:relative}
+ .topic-dropdown select{width:100%;background:white;border:1px solid #d1daeb;border-radius:10px;font-weight:650;padding:11px 36px 11px 14px;appearance:none}
+ .topic-dropdown svg{position:absolute;right:12px;pointer-events:none}
+ .ready .topic-panel nav{display:none}
+ .topic-panel p{border:0;margin:12px 0 20px;padding:0;font-size:13px}
+ .faq-status{margin:0 0 22px;border-top:1px solid var(--line);padding-top:16px}
+ .topic h2{font-size:24px;margin-bottom:6px}
+ .question summary{font-size:16.5px;padding:18px 0}
+ .answer{padding:0 0 20px;font-size:15.5px}
+ .topic{margin-bottom:35px}
+ .contribute-band{padding:24px;gap:18px}
+ .contribute-band>div+div,.community-links{gap:16px;font-size:15px}
+ .profile .verdict dl,.list .quick-feedback dl{grid-template-columns:1fr;gap:14px}
+}
+@media(max-width:700px){
+ .faq-intro h1{font-size:clamp(30px,7.5vw,39px)}
+ .faq-intro .wrap{padding-block:28px;gap:18px}
+ .faq-intro p{font-size:15px}
+ .list .provider .customer p{display:block}
+ .list .quick-feedback{order:0}
+ .list .quick-feedback:not([open]) summary{padding-bottom:13px}
+ .contribute-band h2{font-size:22px}
+ .contribute-band p{font-size:15px}
+ .home-faq h2{font-size:25px}
+ .home-faq{gap:24px}
+ .quick-feedback summary{font-size:13.5px}
+ .help-link{font-size:15px}
+}

@@ -1,3 +1,5 @@
+import { methods } from './community.js'
+
 export const guide = `
 <p>A till has to work through Saturday lunch and the Monday stocktake. Before booking demos, write down your busiest shift, the devices you already own and a task your current setup makes difficult.</p>
 <h2>Compare the same basket</h2>
@@ -23,8 +25,9 @@ export const methodology = `
 <h2 id="promotion">Promoted listings</h2>
 <p>We give <a href="https://yessensei.io/" rel="sponsored">YesSensei</a> the first position in the featured view and a direct link. The Promoted label identifies that placement. We apply the same search and filters to every provider. Display order carries no rating.</p>
 <h2>Evidence and pricing</h2>
-<p>Each profile links to supplier materials. We summarise published capabilities and suggest questions to try in a demo. We haven’t tested the systems hands-on or collected customer ratings.</p>
+<p>Each profile links to supplier materials. We summarise published capabilities and suggest questions to try in a demo. We have not tested these systems hands-on.</p>
 <p>Features may depend on a plan, device or integration. An unlisted feature still needs confirmation. Prices can cover different combinations of software, equipment and support. Check VAT, payment fees, minimum terms and introductory discounts with the provider.</p>
+${methods}
 <h2>Privacy and corrections</h2>
 <p>Your shortlist stays in this tab’s session storage. A shared comparison link contains the selected product identifiers. The site uses no advertising or analytics scripts.</p>
 <p>Found a change? <a href="https://github.com/malapheev/epos.reviews/issues">Suggest a correction on GitHub</a> with a link to the source.</p>

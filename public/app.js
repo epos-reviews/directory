@@ -1,6 +1,8 @@
 import { providers, byId, categories, countries, options, findSystems, limit, parseSelection } from './directory.js'
 import { icon, logo, locationLabel, systemPath, visit, offlineInfo } from './ui.js'
 
+import { feedback } from './feedback.js'
+
 const $ = selector => document.querySelector(selector)
 const all = selector => [...document.querySelectorAll(selector)]
 const params = new URLSearchParams(location.search)
@@ -160,6 +162,9 @@ function renderComparison() {
     ['Company country', p => locationLabel(p)],
     ['Best suited to', p => p.fit],
     ['Pricing', p => `<b>${p.price}</b><br>${p.terms}`],
+    ['Pros', p => feedback[p.id].pro],
+    ['Cons', p => feedback[p.id].con],
+    ['Customer feedback', p => `${feedback[p.id].supplier ? '<b>Supplier-published</b><br>' : ''}${feedback[p.id].report} <a href="${systemPath(p)}#feedback">Read sources</a>`],
     ['Hardware', p => p.hardware],
     ['Offline trading', offlineInfo],
     ...Object.entries(options).filter(([k]) => !['publicPrice','offline'].includes(k)).map(([k,label]) =>

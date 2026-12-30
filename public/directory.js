@@ -244,7 +244,7 @@ export const providers = [
     price: 'From £20/month',
     terms: 'Plan 1 starts at £20 a month or £200 a year plus VAT for up to five tills. Check device and payment costs separately.',
     hardware: 'Android or Windows devices and a supported payment provider for card sales.',
-    offline: 'Cash sales work offline. Card transactions still need connectivity.',
+    offline: 'Cash sales work offline. Card payments need connectivity, which can come from a supported terminal’s own mobile signal.',
     check: 'Try the till on your own device with Wi-Fi off, then reconnect and reconcile sales against the cloud dashboard.',
     sources: {
       'POSable': 'https://posable.co.uk/',

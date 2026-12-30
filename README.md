@@ -30,12 +30,14 @@ The browser suite builds the site, serves it on a temporary loopback port, check
 
 ## How to contribute
 
+For corrections, source requirements and pull requests, read [CONTRIBUTING.md](CONTRIBUTING.md) or visit [the contribution guide](https://epos-reviews.vercel.app/contribute/).
+
 1. Edit [the provider records](public/directory.js). Choose a unique lowercase slug and add the company country, a UK product link and evidence for pricing and feature claims. The country describes the provider’s home market. List only products available in the UK.
 2. Name the plan, subscription period, required equipment and known fees. Explain the difference between offline till use and offline card payments. Leave an unverified feature out of the filters.
 3. Add the matching WebP icon in `public/brands/` and record its provenance in [ASSETS.md](ASSETS.md). Review the profile, filters and comparison in a browser.
 4. Run the checks and submit a pull request with source links. Update the directory-wide check date only after reviewing all entries.
 
-[The build](scripts/build.js) generates the directory, provider pages, buying guide, methodology, 404, sitemap and robots file. [Browser code](public/app.js) manages search, filters and the comparison. The shortlist uses session storage. Shared comparisons carry public provider IDs in the URL.
+[The build](scripts/build.js) generates the directory, provider pages, buying guide, [50 FAQs](https://epos-reviews.vercel.app/faq/), contribution guide, methodology, 404, sitemap and robots file. [Browser code](public/app.js) manages search, filters and the comparison. The shortlist uses session storage. Shared comparisons carry public provider IDs in the URL.
 
 ## Hosting and future domain
 
