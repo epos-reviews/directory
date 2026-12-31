@@ -67,7 +67,7 @@ function shell(path, title, description, main) {
   <a href="${repo}/issues">Suggest a change ${icon('external',15)}</a></div>
 </div></footer>
 ${analyticsId ? `<section id="analytics-banner" aria-label="Analytics cookies" tabindex="-1" hidden>
-  <p><strong id="analytics-status"></strong>May we use Google Analytics cookies to see which pages people visit and improve this directory? <a href="/methodology/#privacy">Privacy details</a></p>
+  <p><strong id="analytics-status"></strong>May we use Google Analytics cookies to see which sites and campaigns bring visitors here and which pages they read? <a href="/methodology/#privacy">Privacy details</a></p>
   <div><button type="button" id="analytics-decline">Decline</button><button type="button" id="analytics-accept">Accept</button></div>
 </section>` : ''}
 <div class="tray" hidden><div id="selected"></div><button type="button" class="primary" data-open-compare>Compare <span class="count"></span> ${icon('right')}</button></div>

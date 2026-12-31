@@ -21,7 +21,9 @@ Open [localhost on port 4173](http://127.0.0.1:4173/). Run the build again after
 
 ### Optional analytics
 
-The production build uses the public GA4 measurement ID from `GA_MEASUREMENT_ID`. Leave it unset to build without the analytics controls. Only the live HTTPS domain epos.reviews can load the Google tag, and only after a visitor opts in. Keep enhanced measurement off in the web stream. The site sends one explicit page view for the canonical page URL and excludes the referrer. The footer lets visitors withdraw consent. See [Privacy and cookies](https://epos.reviews/methodology/#privacy).
+The production build uses the public GA4 measurement ID from `GA_MEASUREMENT_ID`. Leave it unset to build without the analytics controls. Only the live HTTPS domain epos.reviews can load the Google tag, and only after a visitor opts in. Keep enhanced measurement off in the web stream. The footer lets visitors withdraw consent. See [Privacy and cookies](https://epos.reviews/methodology/#privacy).
+
+Each page load sends one explicit page view with the canonical URL and, when available, the external referring site's scheme and hostname. Searches, filters, shortlists and referring paths stay out of analytics. For campaign links, use public labels such as `?utm_source=reddit&utm_medium=social&utm_campaign=uk_launch`. The loader accepts a single `utm_source` and optional `utm_medium` and `utm_campaign`. Use up to 64 letters or digits with dots, hyphens or underscores, starting with a letter or digit. Avoid personal data and identifiers. The loader skips labels with seven consecutive digits and ignores other query parameters.
 
 ## Checks
 

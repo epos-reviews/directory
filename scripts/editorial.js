@@ -32,7 +32,8 @@ export const methodology = `
 ${methods}
 <h2 id="privacy">Privacy and cookies</h2>
 <p>Your shortlist stays in this tab’s session storage. Shared links can include selected products, filters and search terms.</p>
-<p>On epos.reviews, we ask before loading Google Analytics. If you accept, Google receives the page address without search terms, filters or fragments. Google also processes technical information such as browser and device type, cookie identifiers and approximate location to report visits and engagement. We disable advertising features and exclude the referring page from our analytics.</p>
+<p>We ask before loading Google Analytics. If you accept, Google receives the address of the page you visit without searches, filters, shortlists or fragments. To see how people find the directory, we also share the referring website’s domain when available and short campaign labels for the source, medium and campaign name. We leave out the referring page’s path and query string.</p>
+<p>Google also processes browser and device type, cookie identifiers and approximate location to report visits and engagement. We disable advertising features.</p>
 <p>We remember your choice on this device for 180 days using local storage. If you accept, Google Analytics uses _ga and _ga_ cookies for up to 180 days to recognise visits and sessions. Choose <strong>Analytics settings</strong> in the footer to change your mind. Declining stops future collection and clears these cookies on this site. <a href="https://policies.google.com/technologies/partner-sites">How Google uses data from sites that use its services</a></p>
 <h2>Corrections</h2>
 <p>Found a change? <a href="https://github.com/epos-reviews/directory/issues">Suggest a correction on GitHub</a> with a link to the source.</p>
