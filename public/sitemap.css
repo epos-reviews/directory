@@ -1,0 +1,59 @@
+/* Keep the XML readable without the browser's inline XML viewer styles. */
+@font-face{
+  font-family:"DM Sans";
+  src:url("/fonts/dm-sans.woff2") format("woff2");
+  font-weight:100 900;
+  font-display:swap;
+}
+urlset{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  width:min(90%,840px);
+  margin:clamp(24px,5vw,60px) auto;
+  font:16px/1.5 "DM Sans",sans-serif;
+  color:#101d39;
+  background:white;
+  counter-reset:pages;
+}
+urlset::before{
+  content:"XML sitemap";
+  background:url("/receipt.svg") no-repeat left center / 1.1em;
+  padding-left:1.45em;
+  font-size:clamp(22px,4vw,34px);
+  font-weight:750;
+  letter-spacing:-.04em;
+}
+urlset::after{
+  content:counter(pages) " URLs";
+  grid-area:1 / 2;
+  color:#1645cc;
+  background:#eef4ff;
+  border-radius:8px;
+  padding:5px 10px;
+  font-size:14px;
+  font-weight:650;
+}
+url{
+  grid-column:1 / -1;
+  display:grid;
+  grid-template-columns:3em minmax(0,1fr);
+  counter-increment:pages;
+  border-bottom:1px solid #dce2ec;
+  padding:12px 0;
+}
+url:first-child{margin-top:24px;border-top:2px solid #2355e8}
+url:hover{background:#f3f6fa}
+url::before{
+  content:counter(pages,decimal-leading-zero);
+  color:#516079;
+  text-align:center;
+  font-variant-numeric:tabular-nums;
+  user-select:none;
+}
+loc{overflow-wrap:anywhere;user-select:all}
+@media(max-width:540px){
+  urlset{font-size:14px}
+  url{grid-template-columns:2em minmax(0,1fr)}
+  url::before{text-align:left}
+}

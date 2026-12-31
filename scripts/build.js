@@ -204,9 +204,11 @@ await page('/contribute/', 'How to contribute', 'Suggest an EPOS provider, corre
 await page('/methodology/', 'How we compare', 'How epos.reviews checks UK EPOS providers, prices and promoted placements.', `<article class="reading">${back}<h1>How we compare</h1>${methodology}${back}</article>`)
 await page('/404.html', 'Page not found', 'Return to the UK EPOS directory.', `<div class="reading"><h1>Page not found</h1>${back}</div>`)
 await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/css" href="/sitemap.css"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${paths.map(path => `  <url><loc>${origin}${path}</loc></url>`).join('\n')}
-</urlset>`)
+</urlset>
+`)
 await buildDiscovery(origin)
 await writeFile('dist/robots.txt', `User-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`)
 console.log(`Built ${paths.length} static pages + 404 for ${origin}`)

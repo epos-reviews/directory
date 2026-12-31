@@ -1,6 +1,6 @@
 import { chromium } from 'playwright'
 import { once } from 'node:events'
-import { mkdir } from 'node:fs/promises'
+import { mkdir, readFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import { serve } from './serve.js'
 import { providers } from '../public/directory.js'
@@ -36,6 +36,15 @@ try {
   assert.ok(questions.every(q=>full.includes(q.url) && full.includes(q.answer)))
   assert.ok(systems.every(s=>full.includes(s.url)))
   console.log('Verified JSON snapshots and full-text links')
+  const origin = new URL(systems[0].url).origin
+  const robots = await (await fetch(baseURL+'/robots.txt')).text()
+  assert.ok(robots.split('\n').includes('Sitemap: '+origin+'/sitemap.xml'))
+  const config = JSON.parse(await readFile('vercel.json','utf8'))
+  const headers = Object.fromEntries(config.headers[0].headers.map(({key,value})=>[key,value]))
+  const expected = [
+    ...['/','/quadrant/','/buying-guide/','/faq/','/contribute/','/methodology/'].map(path=>origin+path),
+    ...systems.map(s=>s.url)
+  ].sort()
   browser = await chromium.launch()
   for (const [device,width,height] of [['desktop',1440,970],['mobile',390,844]]) {
     const page = await browser.newPage({baseURL,viewport:{width,height},reducedMotion:'reduce'})
@@ -61,6 +70,23 @@ try {
       })
       if (info) issues.push(info)
     }
+    // Chrome's built-in XML viewer duplicates the URLs under the production CSP.
+    await page.route('**/sitemap.xml', async route => {
+      const response = await route.fetch()
+      await route.fulfill({response,headers:{...response.headers(),...headers}})
+    })
+    const sitemap = await page.goto('/sitemap.xml')
+    assert.equal(sitemap.status(),200)
+    assert.match(sitemap.headers()['content-type'],/^application\/xml\b/)
+    const root = page.locator('urlset')
+    assert.equal(await root.evaluate(el=>el.namespaceURI),'http://www.sitemaps.org/schemas/sitemap/0.9')
+    assert.equal(await root.locator('url').count(),expected.length)
+    const locations = root.locator('url > loc')
+    assert.deepEqual((await locations.allTextContents()).sort(),expected)
+    assert.equal(await page.locator('urlset > url > loc:visible').count(),expected.length)
+    assert.equal(await page.evaluate(()=>document.documentElement.localName),'urlset')
+    await checkWidth()
+    await snap('-sitemap')
     await page.goto('/')
     await page.waitForSelector('html.ready')
     await page.addScriptTag({path:'node_modules/axe-core/axe.min.js'})
