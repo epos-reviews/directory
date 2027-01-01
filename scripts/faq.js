@@ -89,7 +89,7 @@ function renderAnswer(item, home = false) {
 export function homeFAQ() {
   return `<section class="home-faq" id="epos-questions" aria-labelledby="faq-heading">
     <div><h2 id="faq-heading">Common EPOS questions</h2>
-    <p>Choosing a till? Check what the monthly price covers, which equipment you can keep and how the system handles a busy shift.</p>
+    <p>Choosing a till? Check what the monthly price covers, which equipment you can keep and how the system handles <a href="/rush/">the Saturday Rush Test</a>.</p>
     <a class="all-questions" href="/faq/">All ${allQuestions.length} questions ${icon('right')}</a></div>
     <div>${preview.map(id => renderAnswer(allQuestions.find(q => q.id === id),true)).join('')}</div>
   </section>`

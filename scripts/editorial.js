@@ -13,6 +13,7 @@ export const guide = `
 </ul>
 <p>The lower card rate saves £600 over the year. After the extra upfront and monthly charges, the shop saves £120 with quote B.</p>
 <h2>Run a shift in the demo</h2>
+<p>Try <a href="/rush/">the Saturday Rush Test</a>. Give each supplier the same five tasks and record the results on your phone or a printable scorecard.</p>
 <p>For hospitality, enter a modified order, send it to two kitchen stations and split the bill. Sell out of an item and watch what happens on delivery apps.</p>
 <p>For retail, receive a delivery, scan a discounted item and exchange it at another branch. Check how quickly the stock count changes.</p>
 <p>Ask what still works when the internet goes down. Check cash sales, card acceptance and kitchen printing separately. Find out who answers support calls during your busiest hours.</p>
@@ -31,7 +32,7 @@ export const methodology = `
 <p>Features may depend on a plan, device or integration. An unlisted feature still needs confirmation. Prices can cover different combinations of software, equipment and support. Check VAT, payment fees, minimum terms and introductory discounts with the provider.</p>
 ${methods}
 <h2 id="privacy">Privacy and cookies</h2>
-<p>Your shortlist stays in this tab’s session storage. Shared links can include selected products, filters and search terms.</p>
+<p>Your shortlist and Saturday Rush Test marks stay in this tab’s session storage. Shared links can include selected products, filters and search terms.</p>
 <p>We ask before loading Google Analytics. If you accept, Google receives the address of the page you visit without searches, filters, shortlists or fragments. To see how people find the directory, we also share the referring website’s domain when available and short campaign labels for the source, medium and campaign name. We leave out the referring page’s path and query string.</p>
 <p>Google also processes browser and device type, cookie identifiers and approximate location to report visits and engagement. We disable advertising features.</p>
 <p>We remember your choice on this device for 180 days using local storage. If you accept, Google Analytics uses _ga and _ga_ cookies for up to 180 days to recognise visits and sessions. Choose <strong>Analytics settings</strong> in the footer to change your mind. Declining stops future collection and clears these cookies on this site. <a href="https://policies.google.com/technologies/partner-sites">How Google uses data from sites that use its services</a></p>

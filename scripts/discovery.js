@@ -78,6 +78,7 @@ ${disclosure}
 
 - [Directory](${origin}/): All UK offers with company country, pricing, terms and feedback.
 - [Innovation and operating tools](${origin}/quadrant/): Feature counts for every system, with [axis definitions and data](${origin}/data/quadrant.json).
+- [Saturday Rush Test](${origin}/rush/): Five till demo tasks each for retail and hospitality, with a [printable scorecard](${origin}/saturday-rush.pdf).
 - [Buying guide](${origin}/buying-guide/): Cost examples and practical trials.
 - [Questions and recommendations](${origin}/faq/): Searchable answers with sources.
 - [Methodology](${origin}/methodology/): Promotion, evidence and limitations.

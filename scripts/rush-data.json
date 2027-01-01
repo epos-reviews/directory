@@ -1,0 +1,64 @@
+[
+  {
+    "id": "hospitality",
+    "name": "Hospitality",
+    "tasks": [
+      {
+        "title": "The seventh wing",
+        "action": "Start with six wings. Sell two on their own and four in a meal deal. Try to sell one more.",
+        "check": "Stock hits zero and the till warns you or blocks the seventh wing."
+      },
+      {
+        "title": "A late change",
+        "action": "Send a burger to the kitchen and a cola to the bar. The guest changes the cola to lemonade.",
+        "check": "The bar sees the correction. The kitchen gets just one burger ticket."
+      },
+      {
+        "title": "Two friends, one cake",
+        "action": "Ring up two £3.50 coffees and a £4 cake. One guest pays for a coffee and the other takes the rest.",
+        "check": "The receipts show £3.50 and £7.50. The table closes with nothing owing."
+      },
+      {
+        "title": "The broadband cuts out",
+        "action": "Ask the rep to simulate an internet outage. Take a £9 cash order, send it to the kitchen and reconnect.",
+        "check": "One kitchen ticket prints during the outage. One £9 sale appears after sync."
+      },
+      {
+        "title": "The missing side",
+        "action": "Charge £12 for a main and £3 for a side. Refund just the side and open the shift report.",
+        "check": "The report shows £12 net sales for this order and who approved the £3 refund."
+      }
+    ]
+  },
+  {
+    "id": "retail",
+    "name": "Retail",
+    "tasks": [
+      {
+        "title": "The surprise markdown",
+        "action": "Cut ten £5 items to £4 in one price update. Print new shelf labels and scan two different items.",
+        "check": "Both labels match the till and the receipt totals £8."
+      },
+      {
+        "title": "The last blue shirt",
+        "action": "Stock one blue shirt in medium and one in large. Sell the medium, then check the online shop.",
+        "check": "Medium shows as sold out online. Large stays available."
+      },
+      {
+        "title": "A discounted return",
+        "action": "Sell two £10 mugs with 20% off both. Use the receipt to return one undamaged mug.",
+        "check": "The refund is £8 and exactly one mug goes back into stock."
+      },
+      {
+        "title": "The broadband cuts out",
+        "action": "Ask the rep to simulate an internet outage. Sell one £6 notebook for cash and reconnect.",
+        "check": "The receipt is available offline. After sync you see one £6 sale and one less notebook."
+      },
+      {
+        "title": "The short drawer",
+        "action": "Open a fresh shift with a £50 float. Take £20 in cash, then declare a closing count of £68.",
+        "check": "The close shows a £2 shortage and records who counted the drawer."
+      }
+    ]
+  }
+]

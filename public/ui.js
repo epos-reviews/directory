@@ -1,4 +1,6 @@
 const paths = {
+  copy: '<rect x="8" y="8" rx="2" width="13" height="13"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/>',
+  download: '<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',
   quadrant: '<path d="M3 3v18h18M12 3v18M3 12h18"/><circle cx="7.5" cy="7" r="1.4" fill="currentColor"/><circle cx="17" cy="5" r="1.5" fill="currentColor"/><circle cx="15.5" cy="16.5" r="1.4" fill="currentColor"/>',
   grid: '<rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/>',
   list: '<path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/>',

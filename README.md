@@ -4,6 +4,8 @@
 
 A UK buying guide for electronic point of sale systems in hospitality and retail. Find systems by business type, company country and published features. Select feature tags to narrow the results and share a link to the filters. Compare up to three providers side by side.
 
+[Take the Saturday Rush Test](https://epos.reviews/rush/) or [print both A4 scorecards](https://epos.reviews/saturday-rush.pdf). Compare three suppliers against the same five tasks, from selling a meal deal to refunding a discounted item.
+
 [Explore the quadrant](https://epos.reviews/quadrant/) to see which features count towards innovation and operating tools. The [quadrant data](https://epos.reviews/data/quadrant.json) includes the rules and each system’s coordinates.
 
 **Placement disclosure** — YesSensei has the first promoted listing and a direct link. Feature filters and user-selected sorting apply equally to every provider. The profiles summarise supplier documentation. Read the [methodology](https://epos.reviews/methodology/) for coverage and limitations.
@@ -18,6 +20,10 @@ npm start
 ```
 
 Open [localhost on port 4173](http://127.0.0.1:4173/). Run the build again after editing source files. The output in `dist/` works on static hosting with directory indexes. The site uses no server functions or private API keys.
+
+### Demo scorecards
+
+The mobile page and handout share [ten fictional transactions](scripts/rush-data.json). After changing the tasks, regenerate the checked-in PDF with `python3 scripts/print-rush.py` in an environment with `reportlab`, `fonttools[woff]` and `qrcode`. The published handout links to the two tests on epos.reviews. Python is unnecessary for the site build.
 
 ### Optional analytics
 

@@ -1,6 +1,7 @@
 import { cp, mkdir, writeFile } from 'node:fs/promises'
 import { categories, countries, options, providers, checked, quickFeatures, tagLabel } from '../public/directory.js'
 import { icon, logo, locationLabel, systemPath, visit, offlineInfo } from '../public/ui.js'
+import { rushPage } from './rush.js'
 import { quadrantPage } from './quadrant.js'
 import { guide, methodology } from './editorial.js'
 import { buildDiscovery, discoveryHead } from './discovery.js'
@@ -31,7 +32,8 @@ function shell(path, title, description, main) {
   <meta name="description" content="${description}">
   <meta property="og:title" content="${title} | epos.reviews">
   <meta property="og:description" content="${description}">
-  <meta property="og:image" content="${origin}/high-street.webp">
+  <meta property="og:image" content="${origin}/${path === '/rush/' ? 'rush.png' : 'high-street.webp'}">
+  ${path === '/rush/' ? '<meta property="og:image:alt" content="Would your till sell a seventh wing? A demo receipt shows six in stock, two sold separately and four in a meal deal."><meta name="twitter:card" content="summary_large_image">' : ''}
   <meta property="og:type" content="website">
   <meta property="og:url" content="${origin}${path}">
   ${path === '/404.html' ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${origin}${path}">`}
@@ -41,6 +43,7 @@ function shell(path, title, description, main) {
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/community.css">
   ${path === '/quadrant/' ? '<link rel="stylesheet" href="/quadrant.css"><script type="module" src="/quadrant.js"></script>' : ''}
+  ${path === '/rush/' ? '<link rel="stylesheet" href="/rush.css"><script type="module" src="/rush.js"></script>' : ''}
   <script type="module" src="/app.js"></script>
   ${analyticsId ? `<link rel="stylesheet" href="/analytics.css">
   <script type="module" id="analytics-loader" src="/analytics.js" data-id="${analyticsId}"></script>` : ''}
@@ -202,6 +205,7 @@ for (const p of providers) {
 }
 await page('/quadrant/', 'UK EPOS quadrant by innovation and operating tools', 'Explore UK EPOS systems on an interactive quadrant. See the documented technology and operating features behind each position.', quadrantPage(compare, promoted))
 await page('/buying-guide/', 'EPOS buying guide', 'How to cost an EPOS system and test it in a shop, café or restaurant.', `<article class="reading">${back}<h1>EPOS buying guide</h1>${guide}<p><a href="/faq/">Read the 50 EPOS questions and recommendations</a></p>${back}</article>`)
+await page('/rush/', 'The Saturday Rush Test – free EPOS demo scorecard', 'Try five real-world tasks in a shop or hospitality till demo. Compare three EPOS suppliers on your phone or download the free A4 scorecard.', rushPage())
 await page('/faq/', '50 EPOS questions and recommendations', 'Practical UK EPOS guides for shops, restaurants, cafés and pubs. Compare costs, payment fees, hardware, offline trading and switching.', faqPage())
 await page('/contribute/', 'How to contribute', 'Suggest an EPOS provider, correct a price or help improve the directory on GitHub.', contributePage)
 await page('/methodology/', 'How we compare', 'How epos.reviews checks UK EPOS providers, prices and promoted placements.', `<article class="reading">${back}<h1>How we compare</h1>${methodology}${back}</article>`)
