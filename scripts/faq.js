@@ -55,7 +55,10 @@ export const references = {
   contracts: ['ICO · Contracts with data processors','https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/contracts-and-liabilities-between-controllers-and-processors-multi/what-needs-to-be-included-in-the-contract/']
 }
 const allQuestions = topics.flatMap(topic => topic.items)
-const preview = ['best-epos','cost','restaurant','retail-shop','offline']
+const preview = [
+  'what-is-epos', 'pos-vs-epos', 'best-epos', 'cost', 'free-software', 'card-reader',
+  'cafe', 'restaurant', 'retail-shop', 'pub', 'takeaway', 'offline'
+]
 const escape = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>', '&gt;')
 
 function renderAnswer(item, home = false) {
@@ -72,7 +75,7 @@ function renderAnswer(item, home = false) {
     return `<a href="${url}" target="_blank" rel="noopener${url.includes('yessensei.io') ? ' sponsored' : ''}">${escape(label)} ${icon('external',14)}</a>`
   })
   const comparison = ids.size > 1 ? `<a class="faq-compare js" href="/?compare=${[...ids].join(',')}">${icon('compare',16)} Compare ${new Intl.ListFormat('en-GB').format([...ids].map(id => byId.get(id).name))} ${icon('right',16)}</a>` : ''
-  return `<details class="question" id="${item.id}">
+  return `<details class="question" id="${item.id}"${home && item.id === preview[0] ? ' open' : ''}>
     <summary>${escape(item.title)}${icon('down',21)}</summary>
     <div class="answer">
       ${text.split('\n\n').map(p => `<p>${p}</p>`).join('')}
@@ -84,9 +87,9 @@ function renderAnswer(item, home = false) {
 }
 
 export function homeFAQ() {
-  return `<section class="home-faq" aria-labelledby="faq-heading">
-    <div><h2 id="faq-heading">Frequently asked questions</h2>
-    <p>Get practical answers about costs, equipment and choosing a till for your business.</p>
+  return `<section class="home-faq" id="epos-questions" aria-labelledby="faq-heading">
+    <div><h2 id="faq-heading">Common EPOS questions</h2>
+    <p>Choosing a till? Check what the monthly price covers, which equipment you can keep and how the system handles a busy shift.</p>
     <a class="all-questions" href="/faq/">All ${allQuestions.length} questions ${icon('right')}</a></div>
     <div>${preview.map(id => renderAnswer(allQuestions.find(q => q.id === id),true)).join('')}</div>
   </section>`

@@ -35,6 +35,9 @@ details[open]>summary svg{transform:rotate(180deg)}
 /* Directory wrap-up */
 .home-faq{margin:54px 0 68px;display:grid;grid-template-columns:32% 1fr;gap:9%;border-top:1px solid var(--line);padding-top:52px}
 .home-faq h2{font-size:clamp(28px,2.6vw,36px);max-width:14ch}
+@media (min-width:961px) and (min-height:600px){
+ .home-faq>div:first-child{position:sticky;top:40px;align-self:start}
+}
 .home-faq>div:first-child p,.contribute-band p{color:var(--muted);font-size:16px;line-height:1.6;margin-top:15px}
 .all-questions,.help-link a,.community-links,.contribute-band,.contribute-band>div+div,.contribute-band a,.community-links a,.faq-compare,.permalink{
  display:inline-flex;align-items:center;gap:8px

@@ -94,7 +94,7 @@ function card(p) {
      ${feedbackBody(p)}
    </details>
    <div class="card-actions">${compare(p)}
-    <a class="details" href="${systemPath(p)}" aria-label="View details for ${p.name}">View details ${icon('right',17)}</a>
+    <a class="details" href="${systemPath(p)}" aria-label="Read review of ${p.name}">Read review ${icon('right',17)}</a>
    </div>
   </article>`
 }
@@ -104,8 +104,8 @@ function directory() {
     `<button data-category="${key}" aria-pressed="${key === 'all'}">${icon(key === 'all' ? 'grid' : key)}${label}</button>`).join('')
   return `<section class="intro"><div class="wrap">
     <div class="lead">
-      <h1>Find the right <span>EPOS</span><br>for your business.</h1>
-      <p>Compare features and prices for UK hospitality and retail.</p>
+      <h1>UK <span>EPOS reviews</span><br>and comparisons</h1>
+      <p>Compare ${providers.length} till systems for shops, cafés, pubs and restaurants. Check prices, features and customer feedback.</p>
       <form class="search js" role="search">
         ${icon('search',23)}
         <input aria-label="Search systems" type="search" id="search" placeholder="Search systems or features…" autocomplete="off" maxlength="120">
@@ -195,8 +195,11 @@ async function page(path, title, description, content) {
   if (path.endsWith('/')) paths.push(path)
 }
 await cp('public', 'dist', {recursive:true})
-await page('/', 'Compare UK EPOS systems for retail and hospitality', 'Find an EPOS system in the UK for your shop, café, pub or restaurant. Compare pricing, hardware, offline support and features side by side.', directory())
-for (const p of providers) await page(systemPath(p), p.name + ' EPOS features and pricing', p.summary, profile(p))
+await page('/', 'UK EPOS reviews for retail and hospitality', `Compare ${providers.length} EPOS systems for UK shops, cafés, pubs and restaurants. Read customer feedback, weigh up pros and cons, and check till prices and offline support.`, directory())
+for (const p of providers) {
+  const product = /\b(?:epos|pos)\b/i.test(p.name) ? p.name : p.name + ' EPOS'
+  await page(systemPath(p), product + ' review, UK pricing and features', p.summary, profile(p))
+}
 await page('/quadrant/', 'UK EPOS quadrant by innovation and operating tools', 'Explore UK EPOS systems on an interactive quadrant. See the documented technology and operating features behind each position.', quadrantPage(compare, promoted))
 await page('/buying-guide/', 'EPOS buying guide', 'How to cost an EPOS system and test it in a shop, café or restaurant.', `<article class="reading">${back}<h1>EPOS buying guide</h1>${guide}<p><a href="/faq/">Read the 50 EPOS questions and recommendations</a></p>${back}</article>`)
 await page('/faq/', '50 EPOS questions and recommendations', 'Practical UK EPOS guides for shops, restaurants, cafés and pubs. Compare costs, payment fees, hardware, offline trading and switching.', faqPage())

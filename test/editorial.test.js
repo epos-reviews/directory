@@ -15,7 +15,6 @@ test('The FAQ has 50 unique, linkable answers and working provider references', 
   for (const id of ids) assert.match(id,/^[a-z0-9-]+$/)
   const html = faqPage()
   assert.equal(html.match(/<details /g).length,50)
-  assert.equal(homeFAQ().match(/<details /g).length,5)
   for (const [,slugs] of html.matchAll(/href="\/\?compare=([^"]+)"/g)) {
     const systems = slugs.split(',')
     assert.ok(systems.length >= 2 && systems.length <= 3)
@@ -23,6 +22,21 @@ test('The FAQ has 50 unique, linkable answers and working provider references', 
   }
   assert.doesNotMatch(html, /undefined|@[a-z]|\[object Object\]/)
   assert.match(html,/yessensei,blinq,toast/)
+})
+
+test('Homepage questions include the published answers and links in static HTML', () => {
+  const html = homeFAQ()
+  const ids = [...html.matchAll(/<details class="question" id="([^"]+)"/g)].map(m=>m[1])
+  assert.equal(ids.length,12)
+  assert.equal(new Set(ids).size,12)
+  assert.match(html, /id="what-is-epos" open>/)
+  assert.match(html, /href="\/faq\/">All 50 questions/)
+  const full = faqPage()
+  for (const id of ids) {
+    const answer = source => source.split(`id="${id}"`)[1].split('</details>')[0].match(/<p>.*?<\/p>/g)
+    assert.ok(answer(html)?.length,id)
+    assert.deepEqual(answer(html),answer(full),id)
+  }
 })
 
 test('Every provider has separate editorial pros, cons and attributed feedback', () => {
