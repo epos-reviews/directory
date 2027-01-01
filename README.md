@@ -23,6 +23,8 @@ Open [localhost on port 4173](http://127.0.0.1:4173/). Run the build again after
 
 ### Demo scorecards
 
+The [receipt printer samples](public/receipts) are monochrome PNGs for 384-dot and 576-dot print widths. Their QR codes open the matching challenges.
+
 The mobile page and handout share [ten fictional transactions](scripts/rush-data.json). After changing the tasks, regenerate the checked-in PDF with `python3 scripts/print-rush.py` in an environment with `reportlab`, `fonttools[woff]` and `qrcode`. The published handout links to the two tests on epos.reviews. Python is unnecessary for the site build.
 
 ### Optional analytics

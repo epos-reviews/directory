@@ -21,6 +21,13 @@ function sheet({id, name, tasks}) {
       <p role="status"></p><button type="button" data-results>${icon('copy')} Copy results</button>
     </div>
     <p class="rush-small js">Tap a choice again to clear it. Your marks stay in this tab. Copy the results before closing it.</p>
+    <details class="rush-notes sample-receipt">
+      <summary>Print a ${name.toLowerCase()} challenge on a till roll ${icon('down')}</summary>
+      <p>Try a test print on a demo printer. Choose the PNG that matches its printable width in dots. Print at actual size, then scan the QR code to open this test.</p>
+      <div class="rush-links">
+        ${[384,576].map(width => `<a download href="/receipts/test-print-${id}-${width}.png">${icon('download')}${width} dots</a>`).join('')}
+      </div>
+    </details>
   </section>`
 }
 

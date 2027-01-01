@@ -17,6 +17,9 @@
 .rush-notes summary{justify-content:space-between;cursor:pointer;padding:16px 0;list-style:none}
 .rush-notes summary::-webkit-details-marker{display:none}
 .rush-notes[open] summary svg{transform:rotate(180deg)}
+.rush-notes.sample-receipt{border-bottom:0;margin:18px 0 0}
+.sample-receipt .rush-links{margin-top:0}
+.sample-receipt summary{gap:10px}
 .rush-notes p{font-size:15px;margin:0 0 15px;color:#394b6b}
 .rush-directory{width:fit-content}
 .rush-sheet{position:relative;padding:30px clamp(26px,3.2vw,48px);background:white;box-shadow:0 12px 34px #1e427213,0 0 0 1px #d8e1ef;border-radius:6px 6px 0 0}
