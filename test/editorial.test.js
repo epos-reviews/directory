@@ -27,8 +27,8 @@ test('The FAQ has 50 unique, linkable answers and working provider references', 
 test('Homepage questions include the published answers and links in static HTML', () => {
   const html = homeFAQ()
   const ids = [...html.matchAll(/<details class="question" id="([^"]+)"/g)].map(m=>m[1])
-  assert.equal(ids.length,12)
-  assert.equal(new Set(ids).size,12)
+  assert.equal(ids.length,14)
+  assert.equal(new Set(ids).size,14)
   assert.match(html, /id="what-is-epos" open>/)
   assert.match(html, /href="\/faq\/">All 50 questions/)
   const full = faqPage()

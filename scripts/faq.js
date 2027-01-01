@@ -56,8 +56,8 @@ export const references = {
 }
 const allQuestions = topics.flatMap(topic => topic.items)
 const preview = [
-  'what-is-epos', 'pos-vs-epos', 'best-epos', 'cost', 'free-software', 'card-reader',
-  'cafe', 'restaurant', 'retail-shop', 'pub', 'takeaway', 'offline'
+  'what-is-epos', 'pos-vs-epos', 'best-epos', 'cost', 'free-software', 'hidden-costs', 'card-reader',
+  'cafe', 'restaurant', 'retail-shop', 'pub', 'takeaway', 'till-count', 'offline'
 ]
 const escape = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>', '&gt;')
 

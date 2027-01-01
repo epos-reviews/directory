@@ -297,7 +297,7 @@ try {
   await page.goto('/')
   assert.equal(await page.locator('article:visible').count(),providers.length)
   assert.match(await page.title(), /UK EPOS reviews/)
-  assert.equal(await page.locator('.home-faq summary:visible').count(),12)
+  assert.equal(await page.locator('.home-faq summary:visible').count(),14)
   await page.locator('.home-faq #free-software summary').click()
   assert.ok(await page.locator('.home-faq #free-software .answer').isVisible())
   const graph = async () => JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())['@graph'][1]
